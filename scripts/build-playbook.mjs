@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { chmod, copyFile, lstat, mkdir, readFile, readdir, realpath, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -141,6 +142,31 @@ async function verifyHtml(stage, page) {
   }
 }
 
+async function versionPublishedAssets(stage) {
+  async function rewrite(owner, references) {
+    const path = join(stage, owner);
+    const source = await readFile(path, 'utf8');
+    const base = new URL(owner, 'https://playbook.invalid/');
+    const versions = new Map();
+    for (const [, , value] of source.matchAll(references)) {
+      const url = new URL(value, base);
+      if (url.origin !== base.origin || versions.has(value)) continue;
+      const bytes = await readFile(join(stage, decodeURIComponent(url.pathname)));
+      url.searchParams.set('v', createHash('sha256').update(bytes).digest('hex').slice(0, 16));
+      versions.set(value, value.split(/[?#]/, 1)[0] + url.search + url.hash);
+    }
+    await writeFile(path, source.replace(references, (match, prefix, value) =>
+      versions.has(value) ? prefix + versions.get(value) : match));
+  }
+
+  // Work from the leaves up so each hash describes the final bytes a browser receives.
+  const moduleImport = /(\bimport\(\s*["'])(\.[^"']+)(?=["']\s*\))/g;
+  await rewrite('home-scene.js', moduleImport);
+  await rewrite('home-scene.css', /(\burl\(\s*["'])(\.[^"']+)(?=["']\s*\))/g);
+  await rewrite('workbench.js', moduleImport);
+  await rewrite('index.html', /(<(?:script|link)\b[^>]*?\b(?:src|href)\s*=\s*["'])([^"']+?\.(?:css|js)(?:[?#][^"']*)?)(?=["'])/gi);
+}
+
 async function checkOutput(path, audience) {
   try {
     const info = await lstat(path);
@@ -168,6 +194,7 @@ async function build(audience) {
     const existing = await checkOutput(target, audience);
     await writeEntryFiles(stage, audience);
     await writeContent(stage, audience);
+    await versionPublishedAssets(stage);
     if (audience !== 'internal' && (await checkPagesAssets(stage)) + 1 > 20000) {
       throw new Error('超过 Cloudflare Pages 免费方案的 20,000 个文件上限');
     }
