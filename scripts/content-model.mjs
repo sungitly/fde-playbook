@@ -1,4 +1,4 @@
-import { readFile, realpath, stat } from 'node:fs/promises';
+import { lstat, readFile, readdir, realpath, stat } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -177,6 +177,21 @@ export async function checkPublicImport(logicalPath, bytes) {
   checkPublicBytes(logicalPath, Buffer.from(bytes), boundary, isText);
 }
 
+async function addUnregisteredImageHashes(directory, knownPaths, hashes) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) {
+      await addUnregisteredImageHashes(path, knownPaths, hashes);
+    } else if (entry.isFile() && !knownPaths.has(path)) {
+      const bytes = await readFile(path);
+      // Retain protection if an original was also renamed inside the private archive.
+      if (mediaExtensions.image.test(path) || ['jpg', 'png', 'webp', 'gif', 'avif'].some(ext => hasMediaSignature('image.' + ext, bytes))) {
+        hashes.add(digest(bytes));
+      }
+    }
+  }
+}
+
 async function privateBoundary(proposed) {
   if (proposed === undefined) {
     try { await stat(join(root, 'private-content')); }
@@ -187,6 +202,15 @@ async function privateBoundary(proposed) {
     proposed = await loadRows('cases', 'private');
   }
   const imageHashes = await checkRows('cases', proposed, 'private');
+  const directory = join(root, 'private-content/images');
+  let directoryInfo;
+  try { directoryInfo = await lstat(directory); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  if (directoryInfo) {
+    if (!directoryInfo.isDirectory() || await realpath(directory) !== directory) throw new Error('私有素材目录须为实际目录');
+    const knownPaths = new Set(proposed.flatMap(item => item.screenshots.map(shot => assetSource(shot.src, 'private'))));
+    await addUnregisteredImageHashes(directory, knownPaths, imageHashes);
+  }
   return {
     keys: new Set(proposed.map(item => item.key)),
     markers: [...new Set(proposed.flatMap(item => [item.key, item.name, item.url]))],

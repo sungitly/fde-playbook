@@ -91,7 +91,7 @@ export function publicMediaUrl(baseUrl, manifest, logicalPath) {
   let base;
   try { base = new URL(baseUrl); } catch { throw new Error('请设置 PLAYBOOK_MEDIA_BASE_URL 为公开 R2 HTTPS 域名'); }
   if (base.protocol !== 'https:' || base.username || base.password || base.search || base.hash ||
-      base.pathname !== '/' || /(?:^|\.)r2\.cloudflarestorage\.com$/i.test(base.hostname)) {
+      base.pathname !== '/' || /(?:^|\.)(?:r2\.cloudflarestorage\.com|build\.patsnap\.info)$/i.test(base.hostname)) {
     throw new Error('媒体域名须为公开 HTTPS 根地址，不能使用 S3 API 端点');
   }
   if (!Object.hasOwn(manifest.files, logicalPath)) throw new Error('媒体清单缺少 ' + logicalPath);
@@ -113,7 +113,14 @@ export async function verifyPublishedMedia(manifest, baseUrl, request = fetch) {
         cache.some(s => ['no-cache','no-store','private'].includes(s))) {
       throw new Error(path + '：公开源的 Content-Type 或 Cache-Control 不符');
     }
-    checkBytes(Buffer.from(await res.arrayBuffer()), entry);
+    const hash = createHash('sha256');
+    let length = 0;
+    for await (const chunk of res.body || []) {
+      length += chunk.length;
+      if (length > entry.bytes) throw new Error('公开媒体字节超出清单：' + path);
+      hash.update(chunk);
+    }
+    if (length !== entry.bytes || hash.digest('hex') !== entry.sha256) throw new Error('公开媒体字节与清单不符：' + path);
   }
 }
 
