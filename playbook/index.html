@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#131514">
+  <meta name="color-scheme" content="dark">
+  <title>FDE Playbook · 项目参考库</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="cases.css">
+  <link rel="stylesheet" href="chart-previews.css">
+  <link rel="stylesheet" href="motion.css">
+</head>
+<body>
+  <a class="skip-link" href="#app" onclick="event.preventDefault(); document.getElementById('app').focus()">跳至正文</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Playbook 首页"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect width="30" height="30" rx="7" fill="currentColor"/><path d="M7 7.5h5a3.5 3.5 0 0 1 3.5 3.5v12a3.5 3.5 0 0 0-3.5-3.5H7v-12Zm11.5 0h4v12h-4" stroke="var(--accent-ink)" stroke-width="1.8" stroke-linejoin="round"/></svg>Playbook</a>
+    <nav aria-label="主导航">
+      <a href="#frameworks" aria-label="框架选型" data-short="框架"><span>框架选型</span></a>
+      <a href="#ui" aria-label="UI 样例" data-short="UI 样例"><span>UI 样例</span></a>
+      <a href="#motion" aria-label="交互动效" data-short="动效"><span>交互动效</span></a>
+      <a href="#charts" aria-label="图表库" data-short="图表"><span>图表库</span></a>
+      <a href="#cases" aria-label="项目案例" data-short="案例"><span>项目案例</span></a>
+      <a href="#paths" aria-label="项目路线" data-short="项目路线"><span>项目路线</span></a>
+    </nav>
+    <a class="searchlink" href="#search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>搜索 <kbd>/</kbd></a>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <script src="catalog.js"></script>
+  <script src="content-data.js"></script>
+  <script src="workbench-data.js"></script>
+  <script src="chart-previews.js"></script>
+  <script src="workbench.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+[
+  {
+    "key": "internal",
+    "label": "内网工作台",
+    "icon": "ui",
+    "description": "私有化部署 · 对接现有业务系统",
+    "tradeoff": "已有业务 API，想先搭出工作台就选 shadcn-admin。多资源管理用 Shadcn Admin Kit，复杂表单和审批优先试 Ant Design Pro。",
+    "choices": [
+      {
+        "title": "React + Vite + shadcn-admin",
+        "fit": "已有业务 API，要快速交付自有工作台",
+        "why": "静态前端可独立交付，从现成的侧栏、表格、表单和任务页起步。",
+        "work": "连接客户身份系统和业务 API，补上服务端权限、分页和任务执行。",
+        "links": [
+          [
+            "GitHub",
+            "https://github.com/satnaing/shadcn-admin"
+          ],
+          [
+            "代码示例",
+            "https://github.com/satnaing/shadcn-admin/tree/main/src/features/tasks"
+          ],
+          [
+            "Tasks Demo",
+            "https://shadcn-admin.netlify.app/tasks"
+          ]
+        ]
+      },
+      {
+        "title": "Shadcn Admin Kit",
+        "fit": "资源列表、编辑表单和关联字段占多数",
+        "why": "复用资源列表、详情、创建和编辑组件，适合给多个资源快速搭建后台。",
+        "work": "接入数据和认证、定义权限，并单独实现任务或文档工作区。",
+        "links": [
+          [
+            "GitHub",
+            "https://github.com/marmelab/shadcn-admin-kit"
+          ],
+          [
+            "自定义页面",
+            "https://marmelab.com/shadcn-admin-kit/docs/customroutes/"
+          ]
+        ]
+      },
+      {
+        "title": "Ant Design Pro",
+        "fit": "复杂业务表单、密集表格和审批页",
+        "why": "已有管理后台布局，可结合 ProComponents 搭建表格与表单。",
+        "work": "对接身份与业务接口，定制审批状态和客户主题。",
+        "links": [
+          [
+            "GitHub",
+            "https://github.com/ant-design/ant-design-pro"
+          ],
+          [
+            "官方介绍",
+            "https://pro.ant.design/"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "key": "saas",
+    "label": "公网 SaaS",
+    "icon": "cases",
+    "description": "公开网站 · 登录、组织与计费",
+    "tradeoff": "产品后台和团队组织都要时先看 Kiranism。核心是登录和订阅时，先试 Next.js SaaS Starter。只想拿一套后台界面时，TailAdmin 改造面更集中。",
+    "choices": [
+      {
+        "title": "Next.js + Kiranism",
+        "fit": "需要产品后台、团队组织和登录的 SaaS",
+        "why": "已有 Next.js 后台页面、表格、表单和 Clerk 身份接线，可以用来验证账户与组织流程。",
+        "work": "确认托管认证和计费是否符合项目要求，接入客户数据及业务权限。",
+        "links": [
+          [
+            "GitHub",
+            "https://github.com/Kiranism/next-shadcn-dashboard-starter"
+          ],
+          [
+            "展示页",
+            "https://shadcn-dashboard.kiranism.dev/"
+          ]
+        ]
+      },
+      {
+        "title": "Next.js SaaS Starter",
+        "fit": "围绕登录、订阅和团队管理做小型 SaaS",
+        "why": "从 Next.js、Postgres 与 Stripe 的账户和订阅示例起步。",
+        "work": "补产品页面与数据模型，按商品和套餐配置支付及 Webhook。",
+        "links": [
+          [
+            "GitHub",
+            "https://github.com/nextjs/saas-starter"
+          ]
+        ]
+      },
+      {
+        "title": "TailAdmin for Next.js",
+        "fit": "已有账户或计费服务，只缺一套可定制后台",
+        "why": "可沿用 Next.js 下的后台布局、统计和表单界面。",
+        "work": "接入身份、组织和计费服务，确认所用组件及依赖的许可。",
+        "links": [
+          [
+            "GitHub",
+            "https://github.com/TailAdmin/free-nextjs-admin-dashboard"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "key": "agent",
+    "label": "Agent 工作台",
+    "icon": "route",
+    "description": "自定义任务界面 · Agent 运行时",
+    "tradeoff": "沿用团队已有的 Deep Agents 经验做业务工作台。运行时想跟 TypeScript 服务放在一起时看 Pi Agent，接受成品助手界面时先试 Octop。",
+    "choices": [
+      {
+        "title": "Deep Agents + 自有工作台",
+        "fit": "沿用团队现有经验，交付定制业务界面",
+        "why": "团队现有项目较常用 Deep Agents，可复用 Python Agent 运行时的任务规划、工具执行和子代理能力。",
+        "work": "实现业务 UI 和权限，用真实任务验收流式事件、取消、恢复和结果引用。",
+        "links": [
+          [
+            "GitHub",
+            "https://github.com/langchain-ai/deepagents"
+          ],
+          [
+            "快速开始",
+            "https://docs.langchain.com/oss/python/deepagents/quickstart"
+          ]
+        ]
+      },
+      {
+        "title": "Pi Agent + 自有 UI",
+        "fit": "TypeScript 服务内嵌 Agent，需要自己控制产品交互",
+        "why": "通过 Pi SDK 复用 Agent 循环、工具事件和会话，把业务交互留给自己的界面。",
+        "work": "实现任务状态、用户权限和结果页，验证服务中断后的恢复。",
+        "links": [
+          [
+            "GitHub",
+            "https://github.com/earendil-works/pi"
+          ],
+          [
+            "SDK 示例",
+            "https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/sdk"
+          ]
+        ]
+      },
+      {
+        "title": "腾讯 Octop",
+        "fit": "客户接受现成助手界面，想自托管试点",
+        "why": "从现成助手、会话和知识库起步，先验证客户的核心任务能否跑通。",
+        "work": "验证模型端点、企业身份、用户权限和私有化部署条件。",
+        "links": [
+          [
+            "GitHub",
+            "https://github.com/TencentCloud/Octop"
+          ]
+        ]
+      }
+    ]
+  }
+]

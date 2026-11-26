@@ -1,0 +1,18 @@
+[
+  {
+    "key": "peach",
+    "name": "Glass Dashboard / Peach",
+    "author": "Leon Abramovic",
+    "image": "assets/ui/glass-peach.jpg",
+    "note": "需要突出首屏的主要指标时，看面板层次和图表的主次安排。",
+    "url": "https://dribbble.com/shots/25346001-Glassmorphism-Dashboard-UI-Design"
+  },
+  {
+    "key": "prospeo",
+    "name": "Prospeo / Sales Overview",
+    "author": "Zayden 分享",
+    "image": "assets/ui/prospeo.jpg",
+    "note": "设计深色、高密度看板时，看图表、表格和蓝色主操作怎么共处。",
+    "url": "https://x.com/Zaydenf9/status/2051882245854765450"
+  }
+]

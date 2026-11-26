@@ -1,0 +1,83 @@
+[
+  {
+    "key": "animated-tabs",
+    "name": "指示器跟随标签切换",
+    "note": "切换同级页面时，观察选中底色如何移到新标签，以及内容何时淡入。",
+    "aliases": [
+      "导航",
+      "菜单",
+      "标签页",
+      "选中态",
+      "tabs",
+      "切换",
+      "动效",
+      "动画"
+    ],
+    "url": "https://github.com/juliangarnier/anime/tree/01b81be1df6843ccfe0a71c0699a746bf740dd77/examples/auto-layout/nav",
+    "sourceLabel": "看官方源码",
+    "preview": {
+      "type": "video",
+      "src": "assets/motion/animated-tabs/preview.mp4",
+      "poster": "assets/motion/animated-tabs/poster.webp"
+    },
+    "credit": "Julian Garnier · Anime.js 官方示例录屏",
+    "license": {
+      "name": "MIT",
+      "file": "assets/motion/LICENSE-animejs.txt"
+    }
+  },
+  {
+    "key": "grid-reflow",
+    "name": "卡片网格重排",
+    "note": "把四列切成三列和五列，跟着一张卡片看位置、尺寸和说明文字怎样一起变化。",
+    "aliases": [
+      "卡片",
+      "密度",
+      "布局",
+      "列表",
+      "grid",
+      "响应式",
+      "动效",
+      "动画"
+    ],
+    "url": "https://github.com/juliangarnier/anime/tree/01b81be1df6843ccfe0a71c0699a746bf740dd77/examples/auto-layout/grid-columns",
+    "sourceLabel": "看官方源码",
+    "preview": {
+      "type": "video",
+      "src": "assets/motion/grid-reflow/preview.mp4",
+      "poster": "assets/motion/grid-reflow/poster.webp"
+    },
+    "credit": "Julian Garnier · Anime.js 官方示例录屏",
+    "license": {
+      "name": "MIT",
+      "file": "assets/motion/LICENSE-animejs.txt"
+    }
+  },
+  {
+    "key": "snap-carousel",
+    "name": "拖拽卡片吸附",
+    "note": "横向比较候选方案时，参考卡片如何跟手移动，松开后停在相邻卡位。",
+    "aliases": [
+      "滑动",
+      "轮播",
+      "拖拽",
+      "吸附",
+      "carousel",
+      "手势",
+      "动效",
+      "动画"
+    ],
+    "url": "https://github.com/juliangarnier/anime/tree/01b81be1df6843ccfe0a71c0699a746bf740dd77/examples/draggable-mouse-scroll-snap-carousel",
+    "sourceLabel": "看官方源码",
+    "preview": {
+      "type": "video",
+      "src": "assets/motion/snap-carousel/preview.mp4",
+      "poster": "assets/motion/snap-carousel/poster.webp"
+    },
+    "credit": "Julian Garnier · Anime.js 官方示例录屏",
+    "license": {
+      "name": "MIT",
+      "file": "assets/motion/LICENSE-animejs.txt"
+    }
+  }
+]

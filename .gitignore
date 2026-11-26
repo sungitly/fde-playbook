@@ -1,0 +1,6 @@
+/dist/
+/private-content/
+/.playbook-inbox/
+/.playbook-content-edit/
+.env*
+.DS_Store

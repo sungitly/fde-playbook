@@ -1,0 +1,75 @@
+[
+  {
+    "key": "edge-bundle",
+    "name": "层级边捆绑图",
+    "group": "relation",
+    "goal": "哪些技术方向在互相引用？",
+    "fit": "做专利引用分析时，把同一领域的技术排在一起。沿着一个节点的连线，可以找到引用跨到了哪个领域。",
+    "data": "每个技术节点要有领域归属，每条引用要能区分引用方和被引方。只有领域总数时，画不出这些连线。",
+    "aliases": [
+      "分层边捆绑图",
+      "专利引用",
+      "跨领域引用",
+      "引用关系",
+      "关系图",
+      "Hierarchical edge bundling"
+    ],
+    "source": {
+      "label": "D3 原作",
+      "url": "https://observablehq.com/@d3/hierarchical-edge-bundling"
+    },
+    "codeUrl": "https://api.observablehq.com/@d3/hierarchical-edge-bundling.js?v=4",
+    "preview": {
+      "type": "renderer",
+      "id": "edge-bundle"
+    }
+  },
+  {
+    "key": "zoom-sunburst",
+    "name": "可下钻旭日图",
+    "group": "hierarchy",
+    "goal": "一个技术方向里，专利集中在哪些分支？",
+    "fit": "做技术布局分析时，先比较几个大方向，再点进一个方向看细分主题。扇区的角度越大，专利件数的占比越高。",
+    "data": "需要从大类到细分主题的分类路径，以及每个末级主题的专利件数。先约定归类口径，避免同一件专利在汇总时重复计数。",
+    "aliases": [
+      "技术树",
+      "层级占比",
+      "专利布局",
+      "技术布局",
+      "Zoomable sunburst"
+    ],
+    "source": {
+      "label": "D3 原作",
+      "url": "https://observablehq.com/@d3/zoomable-sunburst"
+    },
+    "codeUrl": "https://api.observablehq.com/@d3/zoomable-sunburst.js?v=4",
+    "preview": {
+      "type": "renderer",
+      "id": "zoom-sunburst"
+    }
+  },
+  {
+    "key": "sankey",
+    "name": "路径桑基图",
+    "group": "flow",
+    "goal": "不同来源的任务，经过处理后去了哪里？",
+    "fit": "做任务运营看板时，沿着一个入口查看任务如何分流、在哪一步汇合。带子的宽度代表经过这一步的任务数。",
+    "data": "需要每条路径的来源、处理方式、结果和任务数。只知道各阶段总数时，无法还原其中某个来源的完整去向。",
+    "aliases": [
+      "转化路径",
+      "任务流向",
+      "分流",
+      "Sankey diagram"
+    ],
+    "catalogId": 27,
+    "source": {
+      "label": "D3 原作",
+      "url": "https://observablehq.com/@d3/sankey/2"
+    },
+    "codeUrl": "https://api.observablehq.com/@d3/sankey/2.js?v=4",
+    "preview": {
+      "type": "renderer",
+      "id": "sankey"
+    }
+  }
+]

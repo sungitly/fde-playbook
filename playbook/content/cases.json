@@ -1,0 +1,164 @@
+[
+  {
+    "key": "multica",
+    "name": "Multica",
+    "visibility": "public",
+    "note": "同一个看板上，人和 Agent 怎样领取任务、汇报进展、交回评审？",
+    "takeaway": "把负责人、拉取请求和执行记录放进同一张任务卡。评审人从卡片就能找到谁在做、改了什么、是否跑通。",
+    "url": "https://multica.ai/",
+    "linkLabel": "产品官网",
+    "aliases": [
+      "人机协作",
+      "任务看板",
+      "任务分派",
+      "项目管理",
+      "执行日志",
+      "multica-ai/multica"
+    ],
+    "links": [
+      [
+        "GitHub",
+        "https://github.com/multica-ai/multica"
+      ],
+      [
+        "操作示例",
+        "https://multica.ai/docs/tutorial"
+      ]
+    ],
+    "screenshots": [
+      {
+        "src": "assets/cases/multica/board.webp",
+        "caption": "任务看板按进度分栏，每张卡都能看到负责人。",
+        "source": "https://github.com/multica-ai/multica/blob/0c5ee1f07d87dc62cc9c6138cef7f7f44a74eb9f/apps/docs/public/images/docs/workspace-overview.webp",
+        "capturedAt": "2026-11-26"
+      },
+      {
+        "src": "assets/cases/multica/new-issue.webp",
+        "caption": "创建任务时选定 Agent，在同一个表单里写交付要求。",
+        "source": "https://github.com/multica-ai/multica/blob/0c5ee1f07d87dc62cc9c6138cef7f7f44a74eb9f/apps/docs/public/images/docs/tutorial-new-issue-agent-mode.webp",
+        "capturedAt": "2026-11-26"
+      },
+      {
+        "src": "assets/cases/multica/issue-review.webp",
+        "caption": "任务详情里保留讨论，右侧列出关联的拉取请求和执行记录。",
+        "source": "https://github.com/multica-ai/multica/blob/0c5ee1f07d87dc62cc9c6138cef7f7f44a74eb9f/docs/assets/readme/issue.webp",
+        "capturedAt": "2026-11-26"
+      },
+      {
+        "src": "assets/cases/multica/run-log.webp",
+        "caption": "执行日志用时间线标出工具调用，展开一条即可查看命令输出。",
+        "source": "https://github.com/multica-ai/multica/blob/0c5ee1f07d87dc62cc9c6138cef7f7f44a74eb9f/docs/assets/readme/run.webp",
+        "capturedAt": "2026-11-26"
+      },
+      {
+        "src": "assets/cases/multica/agent-profile.webp",
+        "caption": "Agent 主页将当前任务、最近运行和运行环境放在一起。",
+        "source": "https://github.com/multica-ai/multica/blob/0c5ee1f07d87dc62cc9c6138cef7f7f44a74eb9f/docs/assets/readme/team.webp",
+        "capturedAt": "2026-11-26"
+      },
+      {
+        "src": "assets/cases/multica/agent-setup.webp",
+        "caption": "配置 Agent 时，名称、职责与工作指令各有独立字段。",
+        "source": "https://github.com/multica-ai/multica/blob/0c5ee1f07d87dc62cc9c6138cef7f7f44a74eb9f/apps/docs/public/images/docs/tutorial-create-agent-form.webp",
+        "capturedAt": "2026-11-26"
+      },
+      {
+        "src": "assets/cases/multica/squad.webp",
+        "caption": "小队页面同时展示成员分工和交付流程。",
+        "source": "https://github.com/multica-ai/multica/blob/0c5ee1f07d87dc62cc9c6138cef7f7f44a74eb9f/apps/docs/public/images/docs/tutorial-squad-detail.webp",
+        "capturedAt": "2026-11-26"
+      },
+      {
+        "src": "assets/cases/multica/schedule.webp",
+        "caption": "定时任务左侧写运行说明，右侧选频率并核对接下来的执行时间。",
+        "source": "https://github.com/multica-ai/multica/blob/0c5ee1f07d87dc62cc9c6138cef7f7f44a74eb9f/apps/docs/public/images/docs/autopilot-schedule.webp",
+        "capturedAt": "2026-11-26"
+      }
+    ],
+    "license": {
+      "name": "Multica License 与 NOTICE",
+      "file": "assets/cases/multica/upstream-terms.txt"
+    }
+  },
+  {
+    "key": "orca",
+    "name": "Orca",
+    "visibility": "public",
+    "note": "一个开发者同时带多个编码 Agent，如何知道哪一项工作正在等自己？",
+    "takeaway": "集中显示需要人回复的任务，点进工作区后，把对话、预览和代码差异放在一起。开发者可以看到结果，再针对具体改动给反馈。",
+    "url": "https://orca.dev/",
+    "linkLabel": "产品官网",
+    "aliases": [
+      "stablyai/orca",
+      "编码工作台",
+      "多 Agent",
+      "工作树",
+      "代码审阅",
+      "移动协作"
+    ],
+    "links": [
+      [
+        "GitHub",
+        "https://github.com/stablyai/orca"
+      ],
+      [
+        "功能文档",
+        "https://orca.dev/docs"
+      ]
+    ],
+    "screenshots": [
+      {
+        "src": "assets/cases/orca/bots.jpg",
+        "caption": "机器人收件箱把待回复的问题列在右侧，选中后在同一窗口答复。",
+        "source": "https://github.com/stablyai/orca/blob/864b9d83ca807497b8da273929032ca94be0ec9b/docs/assets/readme-features/bots.poster.jpg",
+        "capturedAt": "2026-11-26"
+      },
+      {
+        "src": "assets/cases/orca/parallel-worktrees.jpg",
+        "caption": "新建工作区时，一次选好项目、运行机器、分支和 Agent。",
+        "source": "https://github.com/stablyai/orca/blob/864b9d83ca807497b8da273929032ca94be0ec9b/docs/assets/readme-features/parallel-worktrees.poster.jpg",
+        "capturedAt": "2026-11-26"
+      },
+      {
+        "src": "assets/cases/orca/orchestration.jpg",
+        "caption": "协调者会话汇总多个工作区的进展，逐条标明来自哪位执行者。",
+        "source": "https://github.com/stablyai/orca/blob/864b9d83ca807497b8da273929032ca94be0ec9b/docs/assets/readme-features/orchestration.poster.jpg",
+        "capturedAt": "2026-11-26"
+      },
+      {
+        "src": "assets/cases/orca/split-anything.jpg",
+        "caption": "对话、浏览器、终端和差异视图并排显示，方便核对运行结果。",
+        "source": "https://github.com/stablyai/orca/blob/864b9d83ca807497b8da273929032ca94be0ec9b/docs/assets/readme-features/split-anything.poster.jpg",
+        "capturedAt": "2026-11-26"
+      },
+      {
+        "src": "assets/cases/orca/annotate-ai-diffs.jpg",
+        "caption": "在代码差异上圈定具体行，评论连同行号进入 Agent 对话。",
+        "source": "https://github.com/stablyai/orca/blob/864b9d83ca807497b8da273929032ca94be0ec9b/docs/assets/readme-features/annotate-ai-diffs.poster.jpg",
+        "capturedAt": "2026-11-26"
+      },
+      {
+        "src": "assets/cases/orca/design-mode.jpg",
+        "caption": "浏览器预览与对话并排，可指着界面元素提出修改要求。",
+        "source": "https://github.com/stablyai/orca/blob/864b9d83ca807497b8da273929032ca94be0ec9b/docs/assets/readme-features/design-mode.poster.jpg",
+        "capturedAt": "2026-11-26"
+      },
+      {
+        "src": "assets/cases/orca/github-linear-tasks.jpg",
+        "caption": "工作区内直接查看 Linear 任务，状态和负责人保留在列表中。",
+        "source": "https://github.com/stablyai/orca/blob/864b9d83ca807497b8da273929032ca94be0ec9b/docs/assets/readme-features/github-linear-tasks.poster.jpg",
+        "capturedAt": "2026-11-26"
+      },
+      {
+        "src": "assets/cases/orca/mobile-companion.jpg",
+        "caption": "移动端会话保留桌面任务的上下文，离开电脑也能继续回复。",
+        "source": "https://github.com/stablyai/orca/blob/864b9d83ca807497b8da273929032ca94be0ec9b/docs/assets/readme-features/mobile-companion.poster.jpg",
+        "capturedAt": "2026-11-26"
+      }
+    ],
+    "license": {
+      "name": "MIT",
+      "file": "assets/cases/orca/upstream-terms.txt"
+    }
+  }
+]
