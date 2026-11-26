@@ -9,7 +9,6 @@ const dist = join(root, 'dist');
 const marker = '.playbook-audience';
 const usage = 'node scripts/build-playbook.mjs [--audience public|internal | --target pages]';
 
-// The original catalogue also powers the two 3D scenes. Keep its indices stable.
 // These published destinations replace local engineering notes that cannot travel with the site.
 const internalFrameworks = ['内网工作台方案对比', '/#frameworks/compare?scenario=internal'];
 const agentFrameworks = ['Agent 工作台方案对比', '/#frameworks/compare?scenario=agent'];
@@ -114,7 +113,7 @@ async function writeEntryFiles(stage, audience) {
   const dataScriptTag = '<script src="workbench-data.js"></script>';
   for (const source of siteFiles) {
     const name = source.slice('playbook/'.length);
-    if (name.includes('/')) {
+    if (name.includes('/') || !/\.(?:html|css|js)$/.test(name)) {
       await copyAsset(stage, source, name);
       continue;
     }
@@ -172,7 +171,7 @@ async function build(audience) {
     if (audience !== 'internal' && (await checkPagesAssets(stage)) + 1 > 20000) {
       throw new Error('超过 Cloudflare Pages 免费方案的 20,000 个文件上限');
     }
-    for (const page of ['index.html', 'armory/index.html', 'night-vault/index.html']) await verifyHtml(stage, page);
+    for (const path of siteFiles.filter(file => file.endsWith('.html'))) await verifyHtml(stage, path.slice('playbook/'.length));
     await writeFile(join(stage, marker), audience + '\n');
     await chmod(stage, 0o755);
     if (existing) await rename(target, previous);

@@ -1,0 +1,22 @@
+.home-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #1d2527 url("./home-scene-poster.webp") center / cover no-repeat;
+  touch-action: pan-y;
+}
+.home-scene > canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+.home-scene[data-scene-state="ready"] > canvas { opacity: 1; }
+.home-scene[data-hovering="true"] > canvas { cursor: pointer; }
+.home-scene[data-dragging="true"] > canvas { cursor: grabbing; }
+@media (prefers-reduced-motion: reduce) {
+  .home-scene > canvas { transition: none; }
+}

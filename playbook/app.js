@@ -40,6 +40,7 @@ function searchPage(params) {
   input.focus({ preventScroll: true });
 }
 function route() {
+  unmountHome();
   const [pathname, query] = location.hash.slice(1).split('?');
   let [page, id] = pathname.split('/');
   const params = new URLSearchParams(query);

@@ -30,67 +30,108 @@ function workFilters(options, value, page, parameter) {
     `<a href="#${page}?${parameter}=${key}"${value === key ? ' aria-current="true"' : ''}>${label}</a>`).join('')}</div>`;
 }
 
+let homeSection = 'frameworks';
+let homeScene = null;
+
+function unmountHome() {
+  homeScene?.destroy();
+  homeScene = null;
+}
+
 function workHome() {
-  const screens = uiSamples.filter(item => item.image).slice(0, 3);
-  const projects = featuredCases.map(item => ({
-    item, cover: item.screenshots?.[0] || { src: item.image, caption: item.imageAlt }
-  })).filter(({ cover }) => cover.src).slice(0, 2);
-  function screenPreview(item) {
-    return `<a class="home-preview" href="#ui/${encodeURIComponent(item.key)}">
-      <img src="${esc(item.image)}" alt="${esc(item.name)} 界面预览" fetchpriority="high">
-      <span class="home-preview-caption"><span><strong>${esc(item.name)}</strong><small>${esc(item.author || '')}</small></span>${workIcon('arrow')}</span>
-    </a>`;
-  }
-
-  app.innerHTML = `<div class="work-page work-home">
-    <div class="home-mast">
-      <h1><span lang="en">FDE</span> 参考库</h1>
-      <form class="work-search" role="search">
-        ${workIcon('search')}<input name="q" type="search" aria-label="搜索 Playbook" placeholder="搜索框架、图表或项目…">
-        <button type="submit" aria-label="提交搜索">${workIcon('arrow')}</button>
-      </form>
+  const cards = (rows, section) => rows.map(item => ({
+    title: item.name,
+    url: '#' + section + '/' + encodeURIComponent(item.key),
+    detail: item.goal || item.author || item.credit,
+    image: item.image || item.preview?.poster
+  }));
+  const collections = {
+    frameworks: starterScenarios.map(item => ({
+      title: item.label, detail: item.choices[0]?.title, url: frameworkUrl(item)
+    })),
+    ui: cards(uiSamples, 'ui'),
+    motion: cards(motionSamples, 'motion'),
+    charts: cards(chartSamples, 'charts'),
+    cases: featuredCases.map(item => ({
+      title: item.name, detail: item.visibility === 'private' ? '内网案例' : '公开案例',
+      image: caseScreenshots(item)[0]?.src,
+      url: '#cases?' + new URLSearchParams({ type: item.visibility, case: item.key })
+    }))
+  };
+  const units = { frameworks: '个项目场景', ui: '套界面', motion: '组动效', charts: '种图表', cases: '个项目' };
+  const panelContent = key => {
+    const section = sections.find(item => item.key === key);
+    const entries = collections[key];
+    return `<div class="studio-detail-head">
+      <span class="studio-count">${workIcon(key)} ${entries.length} ${units[key]}</span>
+      <h2>${esc(section.title)}</h2><p>${esc(section.desc)}</p></div>
+      <ul class="studio-items">${entries.slice(0, 4).map(item => `<li><a href="${esc(item.url)}">
+        ${item.image ? `<img alt="" src="${esc(item.image)}">` : ''}
+        <span><strong>${esc(item.title)}</strong>${item.detail ? `<small>${esc(item.detail)}</small>` : ''}</span>${workIcon('arrow')}
+      </a></li>`).join('')}</ul>
+      <a class="studio-open" href="#${key}">进入${esc(section.title)}${workIcon('arrow')}</a>`;
+  };
+  const picks = [collections.ui[0], collections.motion.find(item => item.image), collections.cases[0]].filter(item => item?.image);
+  app.innerHTML = `<div class="work-page studio-home">
+    <div class="studio-mast"><div><h1><span lang="en">FDE</span> 项目参考台</h1></div>
+      <form class="studio-search" role="search">${workIcon('search')}<input name="q" type="search" aria-label="搜索 Playbook" placeholder="搜索框架、样例或案例"><button type="submit" aria-label="提交搜索">${workIcon('arrow')}</button></form>
     </div>
-    <div class="home-board${screens.length ? '' : ' home-board-only'}">
-      ${screens.length ? `<section class="home-showcase" aria-labelledby="home-featured-title">
-        <div class="home-section-heading"><h2 id="home-featured-title">界面精选</h2><a href="#ui">全部样例 ${workIcon('arrow')}</a></div>
-        <div class="home-showcase-frame"><div class="home-current" aria-live="polite">${screenPreview(screens[0])}</div>
-          ${screens.length > 1 ? `<div class="home-picks" role="group" aria-label="切换预览">
-            ${screens.map((item, i) => `<button type="button" data-screen="${i}" aria-label="预览 ${esc(item.name)}" aria-pressed="${i === 0}">
-              <img alt="" src="${esc(item.image)}"><span>${esc(item.name.split('/')[0].trim())}</span>
-            </button>`).join('')}</div>` : ''}
+    <div class="studio-board" data-active="${homeSection}">
+      <div class="studio-exhibit">
+        <div class="studio-stage-wrap">
+          <div class="home-scene" aria-hidden="true"></div>
+          <span class="studio-help" aria-hidden="true"><span>点选模型查看资料</span><span>从下方选择栏目</span></span>
         </div>
-      </section>` : ''}
-      <section class="home-directory" aria-labelledby="home-start-title">
-        <div class="home-section-heading"><h2 id="home-start-title">按任务查找</h2></div>
-        <div class="home-directory-list">${sections.map(section => `<a class="home-entry" href="#${encodeURIComponent(section.key)}">
-          <span class="home-entry-icon">${workIcon(section.key)}</span>
-          <span><strong>${esc(section.title)}</strong><small>${esc(section.desc)}</small></span>${workIcon('arrow')}
-        </a>`).join('')}</div>
-      </section>
+        <div class="studio-tabs" role="tablist" aria-label="选择参考栏目">${sections.map(section => `
+          <button id="studio-tab-${section.key}" role="tab" type="button" data-section="${section.key}"
+             aria-controls="studio-detail" aria-selected="${section.key === homeSection}" tabindex="${section.key === homeSection ? 0 : -1}">
+            <i aria-hidden="true"></i><span>${esc(section.title)}</span>
+          </button>`).join('')}
+        </div>
+      </div>
+      <section id="studio-detail" role="tabpanel" tabindex="0" aria-labelledby="studio-tab-${homeSection}">${panelContent(homeSection)}</section>
     </div>
-    ${projects.length ? `<section class="home-projects" aria-labelledby="home-project-title">
-      <div class="home-section-heading"><h2 id="home-project-title">项目案例</h2><a href="#cases">全部案例 ${workIcon('arrow')}</a></div>
-      <div class="home-project-list">${projects.map(({ item, cover }) => `<a class="home-project" href="#cases?type=${encodeURIComponent(item.visibility)}&amp;case=${encodeURIComponent(item.key)}">
-        <img loading="lazy" src="${esc(cover.src)}" alt="${esc(cover.caption || item.name)}">
-        <div class="home-project-caption"><strong>${esc(item.name)}</strong>${workIcon('arrow')}</div>
-      </a>`).join('')}</div>
+    ${picks.length ? `<section class="studio-picks"><h2>样例速览</h2>
+      <div class="studio-pick-row">${picks.map(item => `<a href="${esc(item.url)}"><img src="${esc(item.image)}" loading="lazy" alt="">
+        <span><small>${esc(sections.find(section => item.url.startsWith('#' + section.key)).title)}</small>
+        <strong>${esc(item.title)}</strong></span>${workIcon('arrow')}</a>`).join('')}</div>
     </section>` : ''}
-    <footer class="home-footer"><a href="night-vault/">进入 3D 兵器阁 ${workIcon('arrow')}</a></footer>
   </div>`;
-
-  app.querySelectorAll('[data-screen]').forEach(button => {
-    button.onclick = () => {
-      if (button.getAttribute('aria-pressed') === 'true') return;
-      app.querySelector('[data-screen][aria-pressed="true"]').setAttribute('aria-pressed', 'false');
-      button.setAttribute('aria-pressed', 'true');
-      app.querySelector('.home-current').innerHTML = screenPreview(screens[Number(button.dataset.screen)]);
+  const board = app.querySelector('.studio-board');
+  const panel = board.querySelector('[role="tabpanel"]');
+  const tabs = [...board.querySelectorAll('[role="tab"]')];
+  const stage = board.querySelector('.home-scene');
+  function select(key) {
+    if (!Object.hasOwn(collections, key) || homeSection === key) return;
+    homeSection = key;
+    board.dataset.active = key;
+    for (const tab of tabs) {
+      const active = tab.dataset.section === key;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+    }
+    panel.setAttribute('aria-labelledby', 'studio-tab-' + key);
+    panel.innerHTML = panelContent(key);
+    homeScene?.setActive(key);
+  }
+  tabs.forEach((tab, i) => {
+    tab.onclick = () => select(tab.dataset.section);
+    tab.onkeydown = event => {
+      const next = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      tabs[next].focus();
+      select(tabs[next].dataset.section);
     };
   });
-  app.querySelector('form').addEventListener('submit', event => {
+  import('./home-scene.js').then(({ mountHomeScene }) => {
+    if (stage.isConnected) homeScene = mountHomeScene(stage, {active: homeSection, onSelect: select, onOpen: key => { location.hash = key; }});
+  }).catch(() => { stage.dataset.sceneState = 'fallback'; });
+  app.querySelector('form').onsubmit = event => {
     event.preventDefault();
-    const query = new FormData(event.currentTarget).get('q').trim();
-    location.hash = query ? `search?q=${encodeURIComponent(query)}` : 'search';
-  });
+    const q = new FormData(event.currentTarget).get('q').trim();
+    location.hash = q ? 'search?q=' + encodeURIComponent(q) : 'search';
+  };
 }
 
 function frameworkUrl(scenario, compare = false) {
