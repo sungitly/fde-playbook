@@ -1,6 +1,6 @@
 # FDE Playbook
 
-团队的新项目参考库，收录框架选型、UI 样例、交互动效、图表和公开项目案例。
+团队的新项目参考库，收录框架选型、UI 样例、交互动效、图表和公开项目案例。[浏览 Playbook](https://playbook.fdeweekly.com/) · [公开项目案例](https://playbook.fdeweekly.com/#cases)
 
 Cloudflare Pages 关联本仓库的 `main` 分支。构建命令为 `node scripts/build-playbook.mjs --target pages`，输出目录为 `dist/pages`。在构建环境中将 `PLAYBOOK_MEDIA_BASE_URL` 设为公开 R2 素材域名，例如 `https://playbook-media.fdeweekly.com`。
 
