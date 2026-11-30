@@ -218,9 +218,14 @@
 .sample-index-card svg { margin: 18px 14px 0 0; color: var(--green); }
 .sample-index-group + .sample-index-group { margin-top: 36px; }
 
-.reference-site { padding: 21px; border: 1px solid var(--line); background: var(--surface); }
-.reference-site h2 { margin: 0; font-size: 22px; }
-.reference-site p { color: var(--muted); }
-.reference-tags { display: flex; gap: 7px; flex-wrap: wrap; margin: 12px 0; }
-.reference-tags a { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 8px; border: 1px solid var(--line); color: var(--green); font-size: 13px; }
-.reference-tags a:hover { background: var(--green-light); }
+/* Keep the link and its purpose visually ahead of the tags. */
+.visual-references-page { max-width: 900px; }
+.visual-references-page .work-heading { padding-bottom: 22px; }
+.reference-list { list-style: none; margin: 0; padding: 0; }
+.reference-site { padding: 16px 0 17px; border-top: 1px solid var(--line); }
+.reference-site h2 { margin: 0 0 5px; font-size: clamp(18px, 2vw, 22px); line-height: 1.3; }
+.reference-site p { margin: 0; color: var(--muted); }
+.reference-site a { display: inline; color: var(--green); text-underline-offset: 4px; }
+.reference-site a:hover, .reference-site p a { text-decoration: underline; }
+.reference-site a svg { display: inline-block; vertical-align: -.12em; width: .86em; height: .86em; margin-left: .4em; }
+.reference-site .reference-tags { margin-top: 5px; font-size: 13px; }

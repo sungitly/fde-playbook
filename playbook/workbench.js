@@ -486,19 +486,18 @@ function chartsPage(id, params) {
 }
 
 function visualReferencesPage(_id, params) {
-  const tags = [...new Set(visualReferences.flatMap(reference => reference.tags))];
-  const tag = tags.includes(params.get('tag')) ? params.get('tag') : '';
-  const matching = visualReferences.filter(reference => !tag || reference.tags.includes(tag));
-  const tagLink = value => '#references' + (value ? '?' + new URLSearchParams({tag:value}) : '');
-  app.innerHTML = `<div class="work-page">${workHeading('视觉参考', '从选图、数据叙事到关系网络，按标签找到值得细看的站点。')}
-    <nav class="work-filters" aria-label="按标签筛选">${['', ...tags].map(value =>
-      `<a href="${esc(tagLink(value))}"${value === tag ? ' aria-current="true"' : ''}>${esc(value || '全部')}</a>`).join('')}</nav>
-    <div class="sample-index">${matching.map(reference => `<article class="reference-site">
-      <h2>${esc(reference.name)}</h2><p>${esc(reference.note)}</p>
-      <div class="reference-tags" aria-label="标签">${reference.tags.map(value => `<a href="${esc(tagLink(value))}">${esc(value)}</a>`).join('')}</div>
-      ${workLink('打开网站', reference.url)}
-      ${reference.example ? workLink(reference.example.label, reference.example.url) : ''}
-      ${chartSamples.some(chart => chart.key === reference.chart) ? workLink('试用 Playbook 样例', '#charts/' + reference.chart) : ''}</article>`).join('')}</div>${workFooter()}</div>`;
+  const requestedTag = params.get('tag');
+  const filtered = visualReferences.filter(reference => reference.tags.includes(requestedTag));
+  const matching = filtered.length ? filtered : visualReferences;
+  const external = (label, url) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}${workIcon('external')}</a>`;
+  app.innerHTML = `<div class="work-page visual-references-page">
+    ${workHeading('视觉参考', '值得收藏的图表、数据叙事和交互资源站。')}
+    ${filtered.length ? '<a class="work-back" href="#references">查看全部参考</a>' : ''}
+    <ul class="reference-list">${matching.map(reference => `<li class="reference-site">
+      <h2>${external(reference.name, reference.url)}</h2>
+      <p>${esc(reference.note)} ${reference.example ? external(reference.example.label, reference.example.url) : ''}</p>
+      <p class="reference-tags">${reference.tags.map(esc).join(' · ')}</p>
+    </li>`).join('')}</ul>${workFooter()}</div>`;
 }
 
 function searchSuggestions(query) {
