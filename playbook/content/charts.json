@@ -1,5 +1,87 @@
 [
   {
+    "key": "landscape",
+    "name": "专利技术地形图",
+    "layer": "macro",
+    "group": "distribution",
+    "goal": "哪些技术方向形成密集的专利群？",
+    "fit": "峰高表示局部文档密度，距离表示内容相似程度。叠加申请人后可以比较布局。",
+    "data": "文档相似度、二维投影坐标、申请人。",
+    "aliases": [
+      "3D Knowledge Landscape",
+      "Knowledge Landscape"
+    ],
+    "source": {
+      "label": "PatSnap 操作图解",
+      "url": "https://help.patsnap.com/hc/en-us/articles/115000409785-Landscape-Getting-Started-Guide"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "landscape"
+    }
+  },
+  {
+    "key": "cluster-map",
+    "name": "文献主题聚类图",
+    "layer": "macro",
+    "group": "distribution",
+    "goal": "哪些关键词形成了相互关联的研究主题？",
+    "fit": "先辨认主题群，再找连接两个群的术语。",
+    "data": "术语、共现频次、聚类归属。",
+    "aliases": [
+      "Cluster Map"
+    ],
+    "source": {
+      "label": "VOSviewer 交互案例",
+      "url": "https://app.vosviewer.com/docs/examples/#co-occurrence-network-of-terms-in-scientometric-journals"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "cluster-map"
+    }
+  },
+  {
+    "key": "graph-3d",
+    "name": "三维知识网络",
+    "layer": "relation",
+    "group": "relation",
+    "goal": "哪些实体连接了空间中的不同群落？",
+    "fit": "参考 GraphXR 在空间中选择实体、追踪路径，并切换时间或地理视角的做法。",
+    "data": "实体、关系、节点类别或空间坐标。",
+    "aliases": [
+      "3D Knowledge Graph",
+      "Kineviz GraphXR"
+    ],
+    "source": {
+      "label": "GraphXR 操作图解",
+      "url": "https://helpcenter.kineviz.com/user-guides/v2.x/g-user/intro-overview.html"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "graph-3d"
+    }
+  },
+  {
+    "key": "parallel",
+    "name": "平行坐标图",
+    "layer": "deep",
+    "group": "distribution",
+    "goal": "高被引的专利在其他指标上也领先吗？",
+    "fit": "每条线穿过同一对象的多个指标轴，交叉处提示指标之间的取舍。",
+    "data": "对象 ID、多个数值指标及各轴量程。",
+    "aliases": [
+      "Parallel Coordinates"
+    ],
+    "source": {
+      "label": "D3 示例",
+      "url": "https://observablehq.com/@d3/parallel-coordinates"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "parallel"
+    }
+  },
+  {
     "key": "edge-bundle",
     "name": "层级边捆绑图",
     "group": "relation",
@@ -22,7 +104,8 @@
     "preview": {
       "type": "renderer",
       "id": "edge-bundle"
-    }
+    },
+    "layer": "relation"
   },
   {
     "key": "zoom-sunburst",
@@ -46,7 +129,8 @@
     "preview": {
       "type": "renderer",
       "id": "zoom-sunburst"
-    }
+    },
+    "layer": "macro"
   },
   {
     "key": "sankey",
@@ -72,7 +156,8 @@
     "preview": {
       "type": "renderer",
       "id": "sankey"
-    }
+    },
+    "layer": "relation"
   },
   {
     "key": "upset",
@@ -95,7 +180,8 @@
     "preview": {
       "type": "renderer",
       "id": "upset"
-    }
+    },
+    "layer": "deep"
   },
   {
     "key": "cohort",
@@ -118,7 +204,8 @@
     "preview": {
       "type": "renderer",
       "id": "cohort"
-    }
+    },
+    "layer": "deep"
   },
   {
     "key": "bump",
@@ -141,7 +228,8 @@
     "preview": {
       "type": "renderer",
       "id": "bump"
-    }
+    },
+    "layer": "deep"
   },
   {
     "key": "ridgeline",
@@ -163,7 +251,8 @@
     "preview": {
       "type": "renderer",
       "id": "ridgeline"
-    }
+    },
+    "layer": "deep"
   },
   {
     "key": "survey-balance",
@@ -186,7 +275,8 @@
     "preview": {
       "type": "renderer",
       "id": "survey-balance"
-    }
+    },
+    "layer": "deep"
   },
   {
     "key": "linked-timeline",
@@ -210,7 +300,8 @@
     "preview": {
       "type": "renderer",
       "id": "linked-timeline"
-    }
+    },
+    "layer": "relation"
   },
   {
     "key": "before-after-movement",
@@ -233,6 +324,431 @@
     "preview": {
       "type": "renderer",
       "id": "before-after-movement"
+    },
+    "layer": "deep"
+  },
+  {
+    "key": "treemap",
+    "name": "矩形树图",
+    "layer": "macro",
+    "group": "hierarchy",
+    "goal": "各技术分支占组合多大份额？",
+    "fit": "矩形面积对应专利族数，嵌套边界保留一级分类。",
+    "data": "分类路径、叶节点数量。",
+    "aliases": [
+      "Treemap"
+    ],
+    "source": {
+      "label": "D3 示例",
+      "url": "https://observablehq.com/@d3/treemap"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "treemap"
+    }
+  },
+  {
+    "key": "icicle",
+    "name": "冰柱图",
+    "layer": "macro",
+    "group": "hierarchy",
+    "goal": "一个技术门类向下如何细分？",
+    "fit": "逐层读取上下对齐的矩形，宽度可比较同一父类下的规模。",
+    "data": "父子分类、叶节点计数。",
+    "aliases": [
+      "Icicle Chart"
+    ],
+    "source": {
+      "label": "D3 示例",
+      "url": "https://observablehq.com/@d3/icicle"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "icicle"
+    }
+  },
+  {
+    "key": "radial-tree",
+    "name": "径向聚类树",
+    "layer": "macro",
+    "group": "hierarchy",
+    "goal": "技术分类向外延伸出了哪些末端分支？",
+    "fit": "根节点居中，外圈为最细分类，适合浏览宽而浅的树。",
+    "data": "父子节点和分类名称。",
+    "aliases": [
+      "Radial Dendrogram"
+    ],
+    "source": {
+      "label": "D3 示例",
+      "url": "https://observablehq.com/@d3/radial-dendrogram"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "radial-tree"
+    }
+  },
+  {
+    "key": "dendrogram",
+    "name": "树状聚类图",
+    "layer": "macro",
+    "group": "hierarchy",
+    "goal": "哪些文献群最先并为同一类？",
+    "fit": "沿合并路径从叶端读到共同分支。若表示聚类距离，需保留合并高度。",
+    "data": "叶节点、父子关系，可选合并距离。",
+    "aliases": [
+      "Dendrogram"
+    ],
+    "source": {
+      "label": "D3 示例",
+      "url": "https://d3js.org/d3-hierarchy/cluster"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "dendrogram"
+    }
+  },
+  {
+    "key": "force-network",
+    "name": "力导向关系图",
+    "layer": "relation",
+    "group": "relation",
+    "goal": "哪些机构通过合作伙伴彼此相连？",
+    "fit": "节点代表机构，边代表合作；从桥接节点追踪跨群合作。",
+    "data": "机构 ID、合作双方和次数。",
+    "aliases": [
+      "Force-directed Graph"
+    ],
+    "source": {
+      "label": "D3 示例",
+      "url": "https://observablehq.com/@d3/force-directed-graph"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "force-network"
+    }
+  },
+  {
+    "key": "chord",
+    "name": "弦图",
+    "layer": "relation",
+    "group": "relation",
+    "goal": "哪些领域间的技术交流最密集？",
+    "fit": "圆周上的弧代表领域，带宽对应一对领域的联系量。",
+    "data": "相同分类口径的成对流量矩阵。",
+    "aliases": [
+      "Chord Diagram"
+    ],
+    "source": {
+      "label": "D3 示例",
+      "url": "https://observablehq.com/@d3/chord-diagram"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "chord"
+    }
+  },
+  {
+    "key": "arc",
+    "name": "弧线关系图",
+    "layer": "relation",
+    "group": "relation",
+    "goal": "沿时间排开的专利有哪些跨代引用？",
+    "fit": "节点位置保持顺序，长弧帮助发现跨期连接。",
+    "data": "节点顺序、引用双方。",
+    "aliases": [
+      "Arc Diagram"
+    ],
+    "source": {
+      "label": "D3 示例",
+      "url": "https://observablehq.com/@d3/arc-diagram"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "arc"
+    }
+  },
+  {
+    "key": "stream",
+    "name": "主题流图",
+    "layer": "macro",
+    "group": "trend",
+    "goal": "哪些研究主题在不同年份兴起？",
+    "fit": "流带厚度对应各主题当期规模，沿横向读变化。",
+    "data": "年份、主题、可加总数量。",
+    "aliases": [
+      "Streamgraph"
+    ],
+    "source": {
+      "label": "D3 示例",
+      "url": "https://observablehq.com/@d3/streamgraph"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "stream"
+    }
+  },
+  {
+    "key": "evolution",
+    "name": "技术演进时间线",
+    "layer": "deep",
+    "group": "trend",
+    "goal": "不同技术路线何时出现关键突破？",
+    "fit": "每条泳道放置同类里程碑，横向对齐可以比较事件先后。",
+    "data": "时间、技术路线、事件名称。",
+    "aliases": [
+      "Evolution Timeline"
+    ],
+    "source": {
+      "label": "TimelineJS 案例",
+      "url": "https://timeline.knightlab.com/"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "evolution"
+    }
+  },
+  {
+    "key": "alluvial",
+    "name": "分类迁移冲积图",
+    "layer": "relation",
+    "group": "flow",
+    "goal": "同一批项目在不同阶段如何改换技术方向？",
+    "fit": "相邻阶段间的带宽表示转类项目数，可追踪分化和合流。",
+    "data": "稳定项目 ID、各阶段分类、权重。",
+    "aliases": [
+      "Alluvial Diagram"
+    ],
+    "source": {
+      "label": "RAWGraphs 图例",
+      "url": "https://rawgraphs.io/learning/how-to-make-an-alluvial-diagram"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "alluvial"
+    }
+  },
+  {
+    "key": "animated-bubbles",
+    "name": "动态气泡图",
+    "layer": "deep",
+    "group": "trend",
+    "goal": "竞争者在规模增长时如何改变位置？",
+    "fit": "在固定坐标系播放年份，追踪同一主体的位置与气泡面积。",
+    "data": "主体、年份、横纵指标和规模。",
+    "aliases": [
+      "Animated Bubble Chart"
+    ],
+    "source": {
+      "label": "Observable 动态原作",
+      "url": "https://observablehq.com/@mbostock/the-wealth-health-of-nations"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "animated-bubbles"
+    }
+  },
+  {
+    "key": "correlation",
+    "name": "相关矩阵热图",
+    "layer": "deep",
+    "group": "distribution",
+    "goal": "哪些技术指标同向或反向变化？",
+    "fit": "矩阵按相同顺序列出两组指标，以零为中点比较相关系数。",
+    "data": "同批样本的数值字段、相关系数。",
+    "aliases": [
+      "Correlation Matrix",
+      "Correlation Heatmap"
+    ],
+    "source": {
+      "label": "Seaborn 图例",
+      "url": "https://seaborn.pydata.org/examples/many_pairwise_correlations.html"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "correlation"
+    }
+  },
+  {
+    "key": "bubble-matrix",
+    "name": "竞争布局气泡矩阵",
+    "layer": "deep",
+    "group": "composition",
+    "goal": "各家企业把专利集中投在哪些领域？",
+    "fit": "行表示企业，列表示技术，比较同一列中的圆面积。",
+    "data": "企业、领域、专利族数。",
+    "aliases": [
+      "Bubble Matrix"
+    ],
+    "source": {
+      "label": "Syncfusion 气泡矩阵",
+      "url": "https://ej2.syncfusion.com/documentation/heatmap-chart/bubble-heatmap"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "bubble-matrix"
+    }
+  },
+  {
+    "key": "density",
+    "name": "知识热点密度图",
+    "layer": "macro",
+    "group": "distribution",
+    "goal": "技术样本聚集在哪些区域？",
+    "fit": "等密度线圈出密集区域，适合比较多个相邻热点的范围。",
+    "data": "同一投影下的样本坐标，可选权重。",
+    "aliases": [
+      "Density Map",
+      "Density Landscape"
+    ],
+    "source": {
+      "label": "D3 密度图",
+      "url": "https://observablehq.com/@d3/density-contours"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "density"
+    }
+  },
+  {
+    "key": "voronoi-tree",
+    "name": "沃罗诺伊树图",
+    "layer": "macro",
+    "group": "hierarchy",
+    "goal": "一个技术组合如何按权重分成不同板块？",
+    "fit": "用多边形面积表达权重，父区域再拆为子区域。",
+    "data": "分类树、每个叶节点的正权重。",
+    "aliases": [
+      "Voronoi Treemap"
+    ],
+    "source": {
+      "label": "作者示例与源码",
+      "url": "https://github.com/Kcnarf/d3-voronoi-treemap"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "voronoi-tree"
+    }
+  },
+  {
+    "key": "voronoi",
+    "name": "最近邻分区图",
+    "layer": "macro",
+    "group": "distribution",
+    "goal": "空间中的任一点最接近哪个技术中心？",
+    "fit": "每个区域内的点都离本区种子最近，边界表示等距位置。",
+    "data": "同一坐标系中的种子点。",
+    "aliases": [
+      "Voronoi Diagram"
+    ],
+    "source": {
+      "label": "D3 Voronoi 图解",
+      "url": "https://d3js.org/d3-delaunay/voronoi"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "voronoi"
+    }
+  },
+  {
+    "key": "ecosystem",
+    "name": "产业生态图",
+    "layer": "relation",
+    "group": "relation",
+    "goal": "从材料到应用要经过哪些角色？",
+    "fit": "按产业环节排布角色，跨栏连线表示供给或协作。",
+    "data": "环节、参与方、上下游关系。",
+    "aliases": [
+      "Ecosystem Map"
+    ],
+    "source": {
+      "label": "OECD 产业链图 2.1",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/06/mapping-the-semiconductor-value-chain_5ba52971/4154cdbf-en.pdf#page=9"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "ecosystem"
+    }
+  },
+  {
+    "key": "strategy",
+    "name": "战略定位图",
+    "layer": "deep",
+    "group": "trend",
+    "goal": "哪些技术成熟度低但潜力高？",
+    "fit": "用一致的评分量表定位技术，重点比较同一象限内的候选项。",
+    "data": "技术名称、成熟度和潜力评分。",
+    "aliases": [
+      "Strategic Landscape",
+      "Strategic Scatterplot"
+    ],
+    "source": {
+      "label": "Mermaid 象限图示例",
+      "url": "https://mermaid.js.org/syntax/quadrantChart.html"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "strategy"
+    }
+  },
+  {
+    "key": "capability",
+    "name": "能力架构图",
+    "layer": "macro",
+    "group": "hierarchy",
+    "goal": "技术平台的能力如何分层、哪些可以复用？",
+    "fit": "按领域组织能力块，沿层级定位缺口与复用机会。",
+    "data": "能力域、能力名称、包含关系。",
+    "aliases": [
+      "Capability Architecture"
+    ],
+    "source": {
+      "label": "Business Architecture Guild 参考模型",
+      "url": "https://cdn.ymaws.com/www.businessarchitectureguild.org/resource/resmgr/public_resources/baguild_government_ref_model.pdf"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "capability"
+    }
+  },
+  {
+    "key": "radar",
+    "name": "技术雷达",
+    "layer": "deep",
+    "group": "distribution",
+    "goal": "同一技术领域中，哪些方向已经可以采用？",
+    "fit": "扇区表示技术类别，环带表示采用阶段，点的位置用于读所属环带。",
+    "data": "技术、类别、评估阶段。",
+    "aliases": [
+      "Technology Radar"
+    ],
+    "source": {
+      "label": "Thoughtworks 雷达原作",
+      "url": "https://www.thoughtworks.com/radar"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "radar"
+    }
+  },
+  {
+    "key": "temporal-network",
+    "name": "时序网络",
+    "group": "relation",
+    "layer": "relation",
+    "goal": "固定一组机构，合作关系如何随时间改变？",
+    "fit": "各时间切片保持相同的节点位置，逐期比较连线的出现和消失。",
+    "data": "实体 ID、关系双方、起止日期或事件时间。",
+    "aliases": [
+      "Temporal Network",
+      "动态网络"
+    ],
+    "source": {
+      "label": "D3 时序网络原作",
+      "url": "https://observablehq.com/@d3/temporal-force-directed-graph"
+    },
+    "preview": {
+      "type": "plate",
+      "id": "temporal-network"
     }
   }
 ]

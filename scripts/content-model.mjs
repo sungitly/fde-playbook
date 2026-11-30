@@ -24,8 +24,8 @@ export const records = {
   frameworks: object({ key, label:text, icon:{enum:['frameworks','ui','cases','route','charts','motion']}, description:text, tradeoff:text, choices:list(choice,1) }),
   ui: object({key, name:text, author:text, image:asset, note:text, url, license}, ['key','name','author','image','note','url']),
   motion: object({key, name:text, note:text, aliases, url, sourceLabel:text, preview:media, credit:text, license}, ['key','name','note','aliases','url','sourceLabel','preview','credit']),
-  charts: object({key, name:text, group:key, goal:text, fit:text, data:text, aliases, source, codeUrl:url,
-    preview:{oneOf:[object({type:{enum:['renderer']},id:{enum:['edge-bundle','zoom-sunburst','sankey','upset','cohort','bump','ridgeline','survey-balance','linked-timeline','before-after-movement']}}),media]},
+  charts: object({key, name:text, layer:{enum:['macro','relation','deep']}, group:key, goal:text, fit:text, data:text, aliases, source, codeUrl:url,
+    preview:{oneOf:[object({type:{enum:['plate']},id:key}),object({type:{enum:['renderer']},id:{enum:['edge-bundle','zoom-sunburst','sankey','upset','cohort','bump','ridgeline','survey-balance','linked-timeline','before-after-movement']}}),media]},
     catalogId:{type:'integer',minimum:0}}, ['key','name','group','goal','fit','data','aliases','source','preview']),
   references: object({key,name:text,url,note:text,tags:list(text,1),example:source,chart:key}, ['key','name','url','note','tags']),
   cases: object({key,name:text,visibility:{enum:['public','private']},type:text,note:text,takeaway:text,url,linkLabel:text,
@@ -238,7 +238,7 @@ export async function checkRows(module, rows, audience = 'public', boundary, res
       }
     }
     if (audience === 'public') checkPublicText(JSON.stringify(item), module + '/' + item.key, boundary);
-    if (item.preview?.type === 'renderer' && item.preview.id !== item.key) throw new Error(item.key + ' · 本地交互图使用相同的 renderer ID 和 key');
+    if (['plate','renderer'].includes(item.preview?.type) && item.preview.id !== item.key) throw new Error(item.key + ' · 本地交互图使用相同的 renderer ID 和 key');
     if (item.preview?.src && !mediaExtensions[item.preview.type].test(item.preview.src)) throw new Error(item.key + ' · 预览扩展名和类型不符');
     if (item.preview?.poster && !mediaExtensions.image.test(item.preview.poster)) throw new Error(item.key + ' · 海报格式无效');
     if (module === 'ui' && !mediaExtensions.image.test(item.image)) throw new Error(item.key + ' · UI 预览格式无效');

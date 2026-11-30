@@ -63,5 +63,21 @@
       "label": "看 Tadpole 原作",
       "url": "https://www.informationisbeautifulawards.com/showcase/225-tadpole"
     }
+  },
+  {
+    "key": "graphxr",
+    "name": "Kineviz GraphXR",
+    "url": "https://kineviz.com/case-studies",
+    "note": "看 BrainGraph 等案例如何把实体关系放进三维空间，再用布局、时间和地理视图探索同一组节点。",
+    "tags": [
+      "三维网络",
+      "知识图谱",
+      "时空分析"
+    ],
+    "chart": "graph-3d",
+    "example": {
+      "label": "看 GraphXR 操作界面",
+      "url": "https://helpcenter.kineviz.com/user-guides/v2.x/g-user/intro-overview.html"
+    }
   }
 ]

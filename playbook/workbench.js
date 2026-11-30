@@ -411,6 +411,7 @@ function basicChartPage(chart) {
 
 function chartMedia(chart, detail = false) {
   const media = chart.preview;
+  if (media.type === 'plate') return `<img class="archived-chart chart-plate" src="chart-plates/${encodeURIComponent(chart.key)}.svg" alt="${esc(chart.goal)}" ${detail ? '' : 'loading="lazy"'}>`;
   if (media.type === 'renderer') return renderChartPreview(chart, detail);
   if (media.type === 'image' || (!detail && media.poster)) {
     return `<img class="archived-chart" src="${esc(media.poster || media.src)}" alt="${esc(chart.name)}">`;
@@ -440,6 +441,12 @@ const chartGroups = {
   'linked-timeline': 'connections',
   'before-after-movement': 'trends'
 };
+
+const intelligenceLayers = [
+  ['macro', '宏观知识全景', '看领域的整体分布、热点和技术分支。'],
+  ['relation', '关系网络', '沿引用、合作和迁移路径，找到实体间的联系。'],
+  ['deep', '深度知识分析', '比较属性、成熟度和演进轨迹，判断差异出现在哪里。']
+];
 
 function chartsPage(id, params) {
   const section = sections.find(item => item.key === 'charts');
@@ -476,11 +483,16 @@ function chartsPage(id, params) {
     const group = chartGroups[item.key] || {relation:'connections',flow:'connections',hierarchy:'composition',composition:'composition',trend:'trends',distribution:'distributions'}[item.group];
     return (selected === 'all' || group === selected) && (!goal || item.group === goal);
   });
+  const sectionsByLayer = [...intelligenceLayers, ['', '更多图形', '']].map(([key, title, description]) => {
+    const rows = samples.filter(item => (item.layer || '') === key);
+    if (!rows.length) return '';
+    return `<section class="chart-layer"><h2>${title}</h2><p>${description}</p>${chartGallery(rows, item => chartMedia(item))}</section>`;
+  }).join('');
   app.innerHTML = `<div class="work-page">
-    ${workHeading('图表库', '先看图形，再按分析问题筛选。打开卡片可试交互、看示例数据与原作。')}
+    ${workHeading('图表库', '从知识全景到实体关系，再到多维比较。选一张图，查看数据要求和原作。')}
     <section class="reference-chart-index" aria-label="图表预览">
       ${workFilters(chartFamilies, selected, 'charts', 'family')}
-      ${samples.length ? chartGallery(samples, item => chartMedia(item)) : '<p>这一分类暂无图表。</p>'}
+      ${samples.length ? sectionsByLayer : '<p>这一分类暂无图表。</p>'}
       ${workLink('查看基础图表 →', '#charts/basic')}
     </section>${workFooter()}</div>`;
 }

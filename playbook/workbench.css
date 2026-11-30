@@ -229,3 +229,9 @@
 .reference-site a:hover, .reference-site p a { text-decoration: underline; }
 .reference-site a svg { display: inline-block; vertical-align: -.12em; width: .86em; height: .86em; margin-left: .4em; }
 .reference-site .reference-tags { margin-top: 5px; font-size: 13px; }
+
+.chart-layer { margin-block: 1.5rem 3rem; }
+.chart-layer > h2 { margin-bottom: .25rem; }
+.chart-layer > p { margin: 0 0 1rem; color: var(--muted); }
+.chart-feature-stage .chart-plate { width: 100%; display: block; }
+.chart-gallery-preview:has(.chart-plate) { background: #f8f7f2; }
