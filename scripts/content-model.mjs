@@ -25,7 +25,7 @@ export const records = {
   ui: object({key, name:text, author:text, image:asset, note:text, url, license}, ['key','name','author','image','note','url']),
   motion: object({key, name:text, note:text, aliases, url, sourceLabel:text, preview:media, credit:text, license}, ['key','name','note','aliases','url','sourceLabel','preview','credit']),
   charts: object({key, name:text, group:key, goal:text, fit:text, data:text, aliases, source, codeUrl:url,
-    preview:{oneOf:[object({type:{enum:['renderer']},id:{enum:['edge-bundle','zoom-sunburst','sankey']}}),media]},
+    preview:{oneOf:[object({type:{enum:['renderer']},id:{enum:['edge-bundle','zoom-sunburst','sankey','upset','cohort','bump']}}),media]},
     catalogId:{type:'integer',minimum:0}}, ['key','name','group','goal','fit','data','aliases','source','preview']),
   cases: object({key,name:text,visibility:{enum:['public','private']},type:text,note:text,takeaway:text,url,linkLabel:text,
     aliases,links,screenshots:list(screen),license}, ['key','name','visibility','note','takeaway','url','linkLabel','screenshots'])

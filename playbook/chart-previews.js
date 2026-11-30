@@ -184,7 +184,70 @@ const { renderChartPreview, bindChartPreview } = (() => {
       rows };
   }
 
+  const topics = ['材料', '工艺', '检测', '控制'];
+  // Each family belongs to exactly one of these membership patterns.
+  const intersections = [
+    [[0,1],32], [[1],24], [[1,2],18], [[0],14], [[2,3],12],
+    [[0,1,2],9], [[1,3],7], [[0,2,3],5], [[0,1,2,3],3]
+  ];
+  function intersectionView(selected) {
+    const rows = [];
+    const labels = topics.map((name,i) => textAt(48,153+i*31,name)).join('');
+    const marks = intersections.map(([members,count],col) => {
+      const match = !selected || members.includes(topics.indexOf(selected));
+      const names = members.map(i => topics[i]).join(' + ');
+      if (match) rows.push([names,count]);
+      const x = 91+col*43;
+      const dots = topics.map((_,i) => '<circle cx="'+x+'" cy="'+(153+i*31)+'" r="5" fill="'+(members.includes(i)?'#a2dcc6':'#495451')+'"/>').join('');
+      return `<g opacity="${match?1:.2}"><title>${names} · ${count} 族</title>
+        <rect x="${x-11}" y="${125-count*2.9}" width="22" height="${count*2.9}" fill="#73baa3"/>
+        ${textAt(x,115-count*2.9,count)}<path d="M${x} ${153+members[0]*31} V${153+members.at(-1)*31}" stroke="#a2dcc6" stroke-width="3"/>${dots}</g>`;
+    }).join('');
+    return {drawing:labels+marks,legend:'亮点为命中标签 · 柱高为家族数',readout:`${rows.length} 种互斥组合，共 ${sum(rows,1)} 个专利族`,rows};
+  }
+
+  const cohortYears = ['2019','2020','2021','2022','2023'];
+  const citedShares = [[12,27,38,46,54],[15,32,44,51,null],[16,35,48,null,null],[20,37,null,null,null],[21,null,null,null,null]];
+  function cohortView(selected) {
+    const rows = [];
+    let drawing = '';
+    for (let age=0; age<5; age++) drawing += textAt(122+age*71,30,'第 '+(age+1)+' 年');
+    cohortYears.forEach((year,i) => {
+      drawing += textAt(51,65+42*i,year);
+      citedShares[i].forEach((share,age) => {
+        const x=122+age*71, y=65+42*i;
+        const value=share===null?'—':share+'%';
+        if (!selected || selected===year) rows.push([year,age+1,share===null?'未满观察期':value]);
+        drawing += `<g data-pv-choice="${year}" opacity="${!selected||selected===year?1:.24}"><title>${year} 队列 · 第 ${age+1} 年 · ${value}</title>
+          <rect x="${x-33}" y="${y-19}" width="66" height="38" rx="3" fill="${share===null?'#272d2b':'#78cfb8'}" fill-opacity="${share===null?1:.15+share/125}"/>
+          ${textAt(x,y,value)}</g>`;
+      });
+    });
+    return {drawing,legend:'累计获引比例 · — 未满观察期',readout:'各队列各含 100 个专利族。沿同一列比较相同观察时长。',rows};
+  }
+
+  const firms=['甲研究院','乙科技','丙工业'];
+  const years=[2019,2020,2021,2022,2023];
+  const counts=[[32,35,38,45,53],[24,30,41,54,62],[18,38,48,47,46]];
+  function rankView(selected) {
+    const rows=[];
+    let drawing=years.map((year,i)=>textAt(50+i*80,250,year)).join('');
+    firms.forEach((name,i)=>{
+      const points=counts[i].map((n,j)=>{
+        const rank=1+counts.filter(series=>series[j]>n).length;
+        if (!selected||selected===name) rows.push([name,years[j],n,rank]);
+        return [50+j*80,49+78*(rank-1),rank];
+      });
+      const marks=points.map(([x,y,rank],j)=>`<circle cx="${x}" cy="${y}" r="6" fill="${colors[i]}"><title>${name} · ${years[j]} · ${counts[i][j]} 族 · 第 ${rank}</title></circle>`).join('');
+      drawing+=`<g data-pv-choice="${name}" opacity="${!selected||selected===name?1:.18}"><polyline points="${points.map(([x,y])=>x+','+y).join(' ')}" fill="none" stroke="${colors[i]}" stroke-width="3"/>${marks}${textAt(408,points.at(-1)[1],name)}</g>`;
+    });
+    return {drawing,legend:swatches(firms,selected),readout:'按最早优先权年统计家族数，在三家申请人内排名。点节点可聚焦申请人。',rows};
+  }
+
   const specs = {
+    upset: {label:'技术标签交集',filter:'包含标签',columns:['精确组合','专利族数'],groups:[['技术标签',topics]],draw:intersectionView},
+    cohort: {label:'同龄专利族获引率',filter:'首次公开年',columns:['首次公开年','观察年数','累计获引率'],groups:[['公开队列',cohortYears]],draw:cohortView},
+    bump: {label:'申请人位次变化',filter:'关注申请人',columns:['申请人','最早优先权年','专利族数','名次'],groups:[['申请人',firms]],draw:rankView},
     'edge-bundle': {
       label: '技术引用关系', filter: '聚焦范围', columns: ['引用方（领域 / 节点）', '被引方（领域 / 节点）', '引用次数'],
       groups: [['技术领域', sectors.map(s => s.name)], ...sectors.map(s => [s.name, s.nodes])],
@@ -218,7 +281,7 @@ const { renderChartPreview, bindChartPreview } = (() => {
     return `<div class="pv-preview${interactive ? ' pv-interactive' : ''}" data-chart-preview="${chart.key}">
       ${interactive ? `<div class="pv-controls"><label>${spec.filter}<select class="pv-select"><option value="">全部</option>${options()}</select></label>
           <button type="button" class="pv-return" disabled>${chart.key === 'zoom-sunburst' ? '返回上层' : '显示全部'}</button></div>` : ''}
-      <div class="pv-stage"><div class="pv-illustration">${illustration(view, spec.label, interactive && chart.key !== 'sankey')}</div>
+      <div class="pv-stage"><div class="pv-illustration">${illustration(view, spec.label, interactive && ['edge-bundle','zoom-sunburst'].includes(chart.key))}</div>
         <div class="pv-foot"><div class="pv-keys">${view.legend}</div><span class="pv-sample-note">示例数据</span></div>
       </div>
       ${interactive ? `<div class="pv-readout" role="status">${view.readout}</div>
@@ -238,7 +301,7 @@ const { renderChartPreview, bindChartPreview } = (() => {
       select.value = selection;
       if (select.value !== selection) return;
       const view = spec.draw(selection);
-      preview.querySelector('.pv-illustration').innerHTML = illustration(view, spec.label, chart.key !== 'sankey');
+      preview.querySelector('.pv-illustration').innerHTML = illustration(view, spec.label, ['edge-bundle','zoom-sunburst'].includes(chart.key));
       preview.querySelector('.pv-keys').innerHTML = view.legend;
       preview.querySelector('.pv-readout').textContent = view.readout;
       preview.querySelector('tbody').innerHTML = dataRows(view.rows);

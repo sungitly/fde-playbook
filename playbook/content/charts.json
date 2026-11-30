@@ -71,5 +71,74 @@
       "type": "renderer",
       "id": "sankey"
     }
+  },
+  {
+    "key": "upset",
+    "name": "UpSet 技术交集图",
+    "group": "relation",
+    "goal": "哪些技术标签经常出现在同一专利族？",
+    "fit": "四个以上标签有重叠时，逐列比较精确组合。选择「检测」可以看到同时涉及检测与工艺、控制的各组规模。",
+    "data": "每个专利族一行，记录全部标签。每族只计入一个精确组合。没有覆盖某标签与没有完成标注应分开处理。",
+    "aliases": [
+      "多标签",
+      "交集",
+      "IPC",
+      "重叠"
+    ],
+    "source": {
+      "label": "UpSet 原作",
+      "url": "https://upset.app/"
+    },
+    "codeUrl": "https://github.com/upsetjs/upsetjs",
+    "preview": {
+      "type": "renderer",
+      "id": "upset"
+    }
+  },
+  {
+    "key": "cohort",
+    "name": "获引队列热图",
+    "group": "trend",
+    "goal": "同样公开满两年，哪一批专利更早得到引用？",
+    "fit": "按首次公开年分组，在同一列比较累计获得至少一次外部引用的家族比例。右侧空格表示观察时间尚未达到。",
+    "data": "准备家族 ID、首次公开日、首次外部前向引用日和统一截数日。仅比较已具备完整观察窗口的队列，分母包含零引用家族。",
+    "aliases": [
+      "队列分析",
+      "前向引用",
+      "热力图",
+      "cohort"
+    ],
+    "source": {
+      "label": "Nivo 热图示例",
+      "url": "https://nivo.rocks/heatmap/"
+    },
+    "codeUrl": "https://github.com/plouc/nivo/tree/master/packages/heatmap",
+    "preview": {
+      "type": "renderer",
+      "id": "cohort"
+    }
+  },
+  {
+    "key": "bump",
+    "name": "竞争位次变迁图",
+    "group": "trend",
+    "goal": "哪家申请人反超了原来的领先者？",
+    "fit": "沿同一申请人的线看交叉年份，再打开数据表对照家族数。名次相近的两家，规模差距可能很大。",
+    "data": "确定固定对照组，统一申请人名称，按最早优先权年去重统计专利族。相同族数取并列名次，近期尚未公开的申请会影响排名。",
+    "aliases": [
+      "Bump",
+      "竞争格局",
+      "排名变化",
+      "申请人"
+    ],
+    "source": {
+      "label": "Nivo Bump 示例",
+      "url": "https://nivo.rocks/bump/"
+    },
+    "codeUrl": "https://github.com/plouc/nivo/tree/master/packages/bump",
+    "preview": {
+      "type": "renderer",
+      "id": "bump"
+    }
   }
 ]
