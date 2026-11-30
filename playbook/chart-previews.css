@@ -1,15 +1,15 @@
 .pv-preview {
-  --pv-surface: #181a1d;
+  --pv-surface: #f3f0e9;
   color: #f0f0eb; color-scheme: dark;
   min-width: 0;
   font-family: inherit;
 }
-.pv-stage { background: var(--pv-surface); padding: 8px 12px 9px; }
+.pv-stage { color: #263034; background: var(--pv-surface); padding: 8px 12px 9px; }
 .pv-svg { display: block; width: 100%; height: auto; margin: 0 auto; overflow: visible; }
-.pv-svg text { fill: #f0f0eb; font-family: inherit; }
+.pv-svg text { fill: #273238; font-family: inherit; }
 .pv-svg .pv-ring-label, .pv-svg .pv-node-label {
   paint-order: stroke fill;
-  stroke: #181a1d;
+  stroke: var(--pv-surface);
   stroke-width: 2.7px;
   stroke-linejoin: round;
   font-weight: 600;
@@ -21,9 +21,9 @@
 .pv-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
 .pv-preview[data-chart-preview="edge-bundle"] .pv-legend span:nth-child(2) i { border-radius: 0; }
 .pv-preview[data-chart-preview="edge-bundle"] .pv-legend span:nth-child(3) i { border-radius: 0; transform: rotate(45deg) scale(.82); }
-.pv-legend .pv-subdued { color: #aeb0ad; }
+.pv-legend .pv-subdued { color: #626966; }
 .pv-legend .pv-subdued i { opacity: .35; }
-.pv-sample-note { font-size: 11px; color: #b5b8b5; }
+.pv-sample-note { font-size: 11px; color: #5e6868; }
 .pv-controls { display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: space-between; align-items: center; padding-bottom: 9px; }
 .pv-controls label { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; font-weight: 600; font-size: 14px; }
 .pv-select, .pv-return { font-family: inherit; font-size: 14px; line-height: 1.35; min-height: 36px; border: 1px solid #646864; border-radius: 6px; color: #f0f0eb; background: #262927; padding: 5px 9px; }

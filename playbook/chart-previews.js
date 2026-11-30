@@ -1,6 +1,7 @@
 // The gallery and its interactive detail pages share these illustrative datasets.
 const { renderChartPreview, bindChartPreview } = (() => {
-  const colors = ['#2ba4ad', '#916acb', '#ba8824'];
+  const colors = ['#3d529c', '#b15438', '#309478'];
+  const flowInks = ['#344c72', '#667e9b', '#9caebf'];
   const sectors = [
     { name: '储能', nodes: ['固态电池', '负极材料', '电池管理', '热管理', '快充'] },
     { name: '智算', nodes: ['芯片封装', '边缘计算', '模型压缩', '并行计算', '智能调度'] },
@@ -51,8 +52,8 @@ const { renderChartPreview, bindChartPreview } = (() => {
   function textAt(x, y, value, size = 12, attrs = '') {
     return `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" dominant-baseline="central" ${attrs}>${value}</text>`;
   }
-  function swatches(names, active = '') {
-    return `<div class="pv-legend">${names.map((name, index) => `<span${active && name !== active ? ' class="pv-subdued"' : ''}><i style="background:${colors[index]}"></i>${name}</span>`).join('')}</div>`;
+  function swatches(names, active = '', palette = colors) {
+    return `<div class="pv-legend">${names.map((name, index) => `<span${active && name !== active ? ' class="pv-subdued"' : ''}><i style="background:${palette[index]}"></i>${name}</span>`).join('')}</div>`;
   }
 
   function citationView(selection) {
@@ -87,7 +88,7 @@ const { renderChartPreview, bindChartPreview } = (() => {
       const marker = g === 0 ? `<circle r="${size}"/>`
         : `<rect x="${-size}" y="${-size}" width="${2 * size}" height="${2 * size}" ${g === 2 ? 'transform="rotate(45) scale(.82)"' : ''}/>`;
       return `<g data-pv-choice="${name}" opacity="${visibleNodes.has(i) ? 1 : .32}"><title>${sectors[g].name} · ${name}</title>
-        <g transform="translate(${x} ${y})" fill="${colors[g]}" stroke="#181a1d" stroke-width="1.1">${marker}</g>
+        <g transform="translate(${x} ${y})" fill="${colors[g]}" stroke="var(--pv-surface)" stroke-width="1.1">${marker}</g>
         <text transform="translate(${tx},${ty}) rotate(${angle - 90 + (flip ? 180 : 0)})" text-anchor="${flip ? 'end' : 'start'}" dominant-baseline="central" font-size="11.5">${name}</text></g>`;
     }).join('');
     return { drawing: lines + arcs + labels, legend: swatches(sectors.map(s => s.name)),
@@ -114,7 +115,7 @@ const { renderChartPreview, bindChartPreview } = (() => {
         const next = [...prefix, name];
         const nodePath = next.join('/');
         const color = colors[sectors.findIndex(s => s.name === children[0][0])];
-        const opacity = [1, .93, .85][column] - (column > 0 && i % 2 ? .06 : 0);
+        const opacity = [.94, .77, .62][column] - (column > 0 && i % 2 ? .06 : 0);
         const title = `${next.join(' / ')} · ${count} 件`;
         const half = (angle + a) / 2;
         const [x, y] = point(cx, cy, (outside + radius) / 2, half);
@@ -122,7 +123,7 @@ const { renderChartPreview, bindChartPreview } = (() => {
         const show = arcLength > name.length * 12.2 + 8;
         const rotation = half > 90 && half < 270 ? half - 180 : half;
         const sector = `<g${column < 2 ? ` data-pv-choice="${nodePath}"` : ''}><title>${title}</title>
-          <path d="${wedge(cx, cy, radius, outside, a, angle)}" fill="${color}" fill-opacity="${opacity}" stroke="#181a1d" stroke-width="1.7"/>
+          <path d="${wedge(cx, cy, radius, outside, a, angle)}" fill="${color}" fill-opacity="${opacity}" stroke="var(--pv-surface)" stroke-width="1.7"/>
           ${show ? textAt(x, y, name, 12.2, `class="pv-ring-label" transform="rotate(${rotation},${x},${y})"`) : ''}</g>`;
         return sector + (column < 2 ? bands(children, next, a, angle) : '');
       }).join('');
@@ -157,7 +158,7 @@ const { renderChartPreview, bindChartPreview } = (() => {
     const matches = row => !selection || row.slice(0, 3).includes(selection);
     const rows = routes.filter(matches);
     const links = routes.map((row, id) => {
-      const color = colors[names[0].indexOf(row[0])];
+      const color = flowInks[names[0].indexOf(row[0])];
       return [0, 1].map(col => {
         const from = positions[col][row[col]].slices[id], to = positions[col+1][row[col+1]].slices[id];
         const a = x[col] + width / 2, b = x[col+1] - width / 2, mid = (a+b)/2;
@@ -169,7 +170,7 @@ const { renderChartPreview, bindChartPreview } = (() => {
       return header + column.map((name, j) => {
         const { y, h } = positions[i][name];
         const count = sum(rows.filter(row => row[i] === name), 3);
-        const color = i === 0 ? colors[j] : '#c3c5bd';
+        const color = i === 0 ? flowInks[j] : '#606b71';
         const labelX = i === 0 ? x[i] - 10 : i === 2 ? x[i] + 10 : x[i];
         const anchor = ['end', 'middle', 'start'][i];
         const labelY = i === 1 ? y - 8 : y + h/2 - 4;
@@ -179,7 +180,7 @@ const { renderChartPreview, bindChartPreview } = (() => {
           ${i === 1 ? '' : `<text x="${labelX}" y="${labelY+16}" text-anchor="${anchor}" font-size="11">${count}</text>`}</g>`;
       }).join('');
     }).join('');
-    return { drawing: links + blocks, legend: swatches(names[0]),
+    return { drawing: links + blocks, legend: swatches(names[0], '', flowInks),
       readout: selection ? `经过${selection} · ${sum(rows,3)} 项任务，${rows.length} 条路径` : `${sum(routes,3)} 项任务 · 颜色跟随来源，带宽表示任务数`,
       rows };
   }
@@ -198,10 +199,10 @@ const { renderChartPreview, bindChartPreview } = (() => {
       const names = members.map(i => topics[i]).join(' + ');
       if (match) rows.push([names,count]);
       const x = 91+col*43;
-      const dots = topics.map((_,i) => '<circle cx="'+x+'" cy="'+(153+i*31)+'" r="5" fill="'+(members.includes(i)?'#a2dcc6':'#495451')+'"/>').join('');
+      const dots = topics.map((_,i) => '<circle cx="'+x+'" cy="'+(153+i*31)+'" r="5" fill="'+(members.includes(i)?'#374b67':'#d3d5cf')+'"/>').join('');
       return `<g opacity="${match?1:.2}"><title>${names} · ${count} 族</title>
-        <rect x="${x-11}" y="${125-count*2.9}" width="22" height="${count*2.9}" fill="#73baa3"/>
-        ${textAt(x,115-count*2.9,count)}<path d="M${x} ${153+members[0]*31} V${153+members.at(-1)*31}" stroke="#a2dcc6" stroke-width="3"/>${dots}</g>`;
+        <rect x="${x-11}" y="${125-count*2.9}" width="22" height="${count*2.9}" fill="#576f90"/>
+        ${textAt(x,115-count*2.9,count)}<path d="M${x} ${153+members[0]*31} V${153+members.at(-1)*31}" stroke="#374b67" stroke-width="3"/>${dots}</g>`;
     }).join('');
     return {drawing:labels+marks,legend:'亮点为命中标签 · 柱高为家族数',readout:`${rows.length} 种互斥组合，共 ${sum(rows,1)} 个专利族`,rows};
   }
@@ -219,7 +220,7 @@ const { renderChartPreview, bindChartPreview } = (() => {
         const value=share===null?'—':share+'%';
         if (!selected || selected===year) rows.push([year,age+1,share===null?'未满观察期':value]);
         drawing += `<g data-pv-choice="${year}" opacity="${!selected||selected===year?1:.24}"><title>${year} 队列 · 第 ${age+1} 年 · ${value}</title>
-          <rect x="${x-33}" y="${y-19}" width="66" height="38" rx="3" fill="${share===null?'#272d2b':'#78cfb8'}" fill-opacity="${share===null?1:.15+share/125}"/>
+          <rect x="${x-33}" y="${y-19}" width="66" height="38" rx="3" fill="${share===null?'#e6e4dd':'#287260'}" fill-opacity="${share===null?1:.08+share/97}"/>
           ${textAt(x,y,value)}</g>`;
       });
     });
