@@ -175,8 +175,10 @@ const { renderChartPreview, bindChartPreview, mountRankStory } = (() => {
     const selected = index => group >= 0 ? techNodes[index].group === group : index === focus;
     const relevant = ([from, to]) => !selection || selected(from) || selected(to);
     const degree = citations.filter(relevant);
+    const direction = (from, to) => selected(from) && selected(to) ? '组内引用' : selected(from) ? '向外引用' : '被外部引用';
+    const directionColors = {'向外引用':'#a8583d','被外部引用':'#34539a','组内引用':'#30826f'};
     const visibleNodes = new Set(degree.flatMap(([from, to]) => [from, to]));
-    const cx = 240, cy = 143, r = 89;
+    const cx = 240, cy = 143, r = 94;
     const nodes = techNodes.map(node => point(cx, cy, r, node.angle));
     const parents = sectors.map((_, g) => point(cx, cy, r * .62, g * 120 + 60));
     function curve(a, b) {
@@ -191,28 +193,33 @@ const { renderChartPreview, bindChartPreview, mountRankStory } = (() => {
     }
     const lines = [...citations].sort((a, b) => Number(relevant(a)) - Number(relevant(b))).map(([a, b, count]) => {
       const show = relevant([a, b]);
-      return `<path d="${curve(a, b)}" fill="none" stroke="${colors[techNodes[a].group]}" stroke-width="${1.15 + count / 3.3}" opacity="${show ? (selection ? 1 : .86) : .10}"><title>${techNodes[a].name} → ${techNodes[b].name} · ${count} 次</title></path>`;
+      const color = selection && show ? directionColors[direction(a,b)] : '#42535c';
+      const opacity = selection ? (show ? .82 : .07) : (techNodes[a].group === techNodes[b].group ? .24 : .53);
+      return `<path d="${curve(a, b)}" fill="none" stroke="${color}" stroke-width="${.55 + count / 5.2}" opacity="${opacity}" stroke-linecap="round"><title>${techNodes[a].name} → ${techNodes[b].name} · ${count} 次</title></path>`;
     }).join('');
-    const arcs = sectors.map(({name}, i) => `<path d="${arc(cx, cy, r + 7, i * 120 + 3, i * 120 + 116)}" fill="none" stroke="${colors[i]}" stroke-width="5" stroke-linecap="round" data-pv-choice="${name}"><title>${name}</title></path>`).join('');
+    const arcs = sectors.map(({name}, i) => `<path d="${arc(cx, cy, r + 7, i * 120 + 3, i * 120 + 116)}" fill="none" stroke="${colors[i]}" stroke-width="2.4" stroke-linecap="round" data-pv-choice="${name}"><title>${name}</title></path>`).join('');
     const labels = techNodes.map(({name, group: g, angle}, i) => {
       const [x, y] = nodes[i], [tx, ty] = point(cx, cy, r + 16, angle);
       const flip = angle > 180;
-      const size = selected(i) ? 4.9 : 3.8;
+      const size = selected(i) ? 4.6 : 2.8;
       const marker = g === 0 ? `<circle r="${size}"/>`
         : `<rect x="${-size}" y="${-size}" width="${2 * size}" height="${2 * size}" ${g === 2 ? 'transform="rotate(45) scale(.82)"' : ''}/>`;
       return `<g data-pv-choice="${name}" opacity="${visibleNodes.has(i) ? 1 : .32}"><title>${sectors[g].name} · ${name}</title>
         <g transform="translate(${x} ${y})" fill="${colors[g]}" stroke="var(--pv-surface)" stroke-width="1.1">${marker}</g>
         <text transform="translate(${tx},${ty}) rotate(${angle - 90 + (flip ? 180 : 0)})" text-anchor="${flip ? 'end' : 'start'}" dominant-baseline="central" font-size="11.5">${name}</text></g>`;
     }).join('');
-    return { drawing: lines + arcs + labels, legend: swatches(sectors.map(s => s.name)),
-      readout: selection ? `${selection}相关 · ${degree.length} 组引用，共 ${sum(degree, 2)} 次` : `15 个技术节点 · ${citations.length} 组引用，线越粗表示次数越多`,
+    const directions = Object.keys(directionColors).filter(type => degree.some(([a,b]) => direction(a,b) === type));
+    return { drawing: lines + arcs + labels,
+      legend: selection ? swatches(directions, '', directions.map(type => directionColors[type])) : swatches(sectors.map(s => s.name)),
+      readout: selection ? directions.map(type => type + ' ' + sum(degree.filter(([a,b]) => direction(a,b) === type), 2) + ' 次').join(' · ')
+        : '线宽表示引用次数。点一个技术节点，区分它引用了谁、又被谁引用。',
       rows: degree.map(([a,b,val]) => [techNodes[a].sector + ' / ' + techNodes[a].name, techNodes[b].sector + ' / ' + techNodes[b].name, val]) };
   }
 
   function sunburstView(selection) {
     const path = selection ? selection.split('/') : [];
     const visible = portfolios.filter(row => path.every((name, depth) => row[depth] === name));
-    const total = sum(visible, 3), cx = 240, cy = 143, inner = 44, outer = 129;
+    const total = sum(visible, 3), cx = 240, cy = 143, inner = 50, outer = 131;
     const levels = 3 - path.length;
     function bands(rows, prefix, start, end) {
       const column = prefix.length;
@@ -220,7 +227,7 @@ const { renderChartPreview, bindChartPreview, mountRankStory } = (() => {
       const outside = radius + (outer - inner) / levels;
       let angle = start;
       const totalHere = sum(rows, 3);
-      return unique(rows, column).map((name, i) => {
+      return unique(rows, column).map(name => {
         const children = rows.filter(row => row[column] === name);
         const count = sum(children, 3);
         const a = angle;
@@ -228,22 +235,29 @@ const { renderChartPreview, bindChartPreview, mountRankStory } = (() => {
         const next = [...prefix, name];
         const nodePath = next.join('/');
         const color = colors[sectors.findIndex(s => s.name === children[0][0])];
-        const opacity = [.94, .77, .62][column] - (column > 0 && i % 2 ? .06 : 0);
+        const opacity = [.32, .21, .12][column];
         const title = `${next.join(' / ')} · ${count} 件`;
         const half = (angle + a) / 2;
         const [x, y] = point(cx, cy, (outside + radius) / 2, half);
-        const arcLength = (outside + radius) * .5 * (angle - a) * Math.PI / 180;
-        const show = arcLength > name.length * 12.2 + 8;
-        const rotation = half > 90 && half < 270 ? half - 180 : half;
-        const sector = `<g${column < 2 ? ` data-pv-choice="${nodePath}"` : ''}><title>${title}</title>
-          <path d="${wedge(cx, cy, radius, outside, a, angle)}" fill="${color}" fill-opacity="${opacity}" stroke="var(--pv-surface)" stroke-width="1.7"/>
-          ${show ? textAt(x, y, name, 12.2, `class="pv-ring-label" transform="rotate(${rotation},${x},${y})"`) : ''}</g>`;
+        const sweep = angle - a;
+        const arcLength = (outside + radius) * .5 * sweep * Math.PI / 180;
+        const show = arcLength > name.length * 11 + 10;
+        const rotation = column === 0 ? 0 : half > 90 && half < 270 ? half - 180 : half;
+        const gap = Math.min(.75, sweep / 4);
+        const sector = `<g${column < 2 ? ` data-pv-choice="${nodePath}"` : ''}><title>${title} · ${Math.round(count / total * 100)}%</title>
+          <path d="${wedge(cx, cy, radius + 1.2, outside - 1.2, a + gap, angle - gap)}" fill="${color}" fill-opacity="${opacity}"/>
+          ${column === 0 ? `<path d="${arc(cx, cy, radius + 2, a + gap, angle - gap)}" fill="none" stroke="${color}" stroke-width="2.5"/>` : ''}
+          ${show ? textAt(x, y, name, 11, `class="pv-sun-label" transform="rotate(${rotation},${x},${y})"`) : ''}</g>`;
         return sector + (column < 2 ? bands(children, next, a, angle) : '');
       }).join('');
     }
-    const center = textAt(cx, cy - 6, total, 27, 'font-weight="650"') + textAt(cx, cy + 15, '件专利', 11);
+    const center = textAt(cx, cy - 6, total, 30, 'font-weight="650"') +
+      textAt(cx, cy + 17, path.at(-1) || '件专利', 11);
+    const centerMark = selection ? `<g data-pv-back><title>返回上层</title><circle cx="${cx}" cy="${cy}" r="${inner-3}" fill="transparent"/>${center}</g>` : center;
     const overall = sum(portfolios, 3);
-    return { drawing: bands(visible, path, 0, 360) + center, legend: swatches(sectors.map(s => s.name), path[0]),
+    const shares = sectors.map(({name}) => name + ' ' + Math.round(sum(portfolios.filter(row => row[0] === name), 3) / overall * 100) + '%');
+    const activeShare = shares[sectors.findIndex(sector => sector.name === path[0])];
+    return { drawing: bands(visible, path, 0, 360) + centerMark, legend: swatches(shares, activeShare),
       readout: selection ? `${path.join(' / ')} · 占总数 ${Math.round(total / overall * 100)}%` : '全部技术 · 扇区角度表示专利数量占比',
       rows: visible };
   }
@@ -450,6 +464,7 @@ const { renderChartPreview, bindChartPreview, mountRankStory } = (() => {
       if (reset.disabled) select.focus({ preventScroll: true });
     };
     preview.querySelector('.pv-illustration').onclick = event => {
+      if (event.target.closest('[data-pv-back]')) reset.click();
       const mark = event.target.closest('[data-pv-choice]');
       if (mark) update(mark.dataset.pvChoice);
     };

@@ -82,3 +82,6 @@ iframe.archived-chart { height: min(65vh, 640px); }
   .pv-interactive[data-chart-preview="sankey"] .pv-illustration {overflow-x:auto}
   .pv-interactive[data-chart-preview="sankey"] .pv-svg {min-width:760px;max-height:none}
 }
+
+.pv-svg .pv-sun-label { font-weight: 600; }
+.pv-interactive [data-pv-back] { cursor: pointer; }
