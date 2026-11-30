@@ -389,6 +389,13 @@ function chartOption(chart) {
   };
 }
 
+function chartGallery(charts, preview) {
+  return `<div class="chart-gallery">${charts.map(chart => `<a class="chart-gallery-card" href="#charts/${encodeURIComponent(chart.key)}">
+    <div class="chart-gallery-preview" aria-hidden="true">${preview(chart)}</div>
+    <div class="chart-gallery-label"><div><h2>${esc(chart.name)}</h2><p>${esc(chart.goal)}</p></div>${workIcon('arrow')}</div>
+  </a>`).join('')}</div>`;
+}
+
 function basicChartPage(chart) {
   const table = `<table class="work-data-table"><thead><tr>${chart.fields.map(field => `<th scope="col">${field}</th>`).join('')}</tr></thead>
     <tbody>${chart.rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -421,17 +428,17 @@ const chartFamilies = [
   ['trends', '趋势与竞争'],
   ['distributions', '分布']
 ];
-const chartIndex = {
-  'edge-bundle': ['connections', '带方向的引用关系'],
-  'zoom-sunburst': ['composition', '技术分类树、各分支专利件数'],
-  sankey: ['connections', '起点、终点、流量'],
-  upset: ['composition', '专利族与标签'],
-  cohort: ['trends', '首次公开、首次外部引用、截数日'],
-  bump: ['trends', '固定对照组、年度专利族数'],
-  ridgeline: ['distributions', '分组、原始观测值'],
-  'survey-balance': ['composition', '题目、选项人数、有效回答数'],
-  'linked-timeline': ['connections', '参与方、事件类型、时间'],
-  'before-after-movement': ['trends', '同一对象的两期、两项指标']
+const chartGroups = {
+  'edge-bundle': 'connections',
+  'zoom-sunburst': 'composition',
+  sankey: 'connections',
+  upset: 'composition',
+  cohort: 'trends',
+  bump: 'trends',
+  ridgeline: 'distributions',
+  'survey-balance': 'composition',
+  'linked-timeline': 'connections',
+  'before-after-movement': 'trends'
 };
 
 function chartsPage(id, params) {
@@ -452,33 +459,28 @@ function chartsPage(id, params) {
     return;
   }
   const basic = basicChartSamples.find(item => item.key === id);
-  if (basic || id === 'basic') {
-    basicChartPage(basic || basicChartSamples[0]);
+  if (basic) {
+    basicChartPage(basic);
+    return;
+  }
+  if (id === 'basic') {
+    app.innerHTML = `<div class="work-page">${workHeading('基础图表', '打开任一图表查看示例数据和实现。', section)}
+      ${chartGallery(basicChartSamples, item => `<svg class="work-plot" viewBox="0 0 400 225">${axisPlot(item)}</svg>`)}
+      ${workFooter()}</div>`;
     return;
   }
   const family = params.get('family');
   const goal = params.get('goal');
   const selected = chartFamilies.some(([key]) => key === family) ? family : 'all';
-  const featured = chartSamples.find(item => item.key === 'sankey');
   const samples = chartSamples.filter(item => {
-    const group = chartIndex[item.key]?.[0] || {relation:'connections',flow:'connections',hierarchy:'composition',trend:'trends'}[item.group];
+    const group = chartGroups[item.key] || {relation:'connections',flow:'connections',hierarchy:'composition',composition:'composition',trend:'trends',distribution:'distributions'}[item.group];
     return (selected === 'all' || group === selected) && (!goal || item.group === goal);
   });
   app.innerHTML = `<div class="work-page">
-    ${workHeading('做分析，先选对图。', '按你想回答的问题找图，再看示例和所需数据。')}
-    ${featured && !goal ? `<section class="reference-chart-feature">
-      <div><p>能源流向桑基图</p><h2>从来源到终点，<br>哪条路径最重要？</h2>
-      <p>同一张图追踪供给、转换、消耗和损失。流带的宽度表示能源规模。</p>
-      ${workLink('展开看完整流向 →', '#charts/sankey', 'work-primary')}</div>
-      <a class="chart-cover-link" href="#charts/sankey" aria-label="打开能源流向桑基图">${chartMedia(featured)}</a>
-    </section>` : ''}
-    <section class="reference-chart-index"><h2>按分析问题找图</h2>
+    ${workHeading('图表库', '先看图形，再按分析问题筛选。打开卡片可试交互、看示例数据与原作。')}
+    <section class="reference-chart-index" aria-label="图表预览">
       ${workFilters(chartFamilies, selected, 'charts', 'family')}
-      ${samples.map(item => `<a class="reference-chart-row" href="#charts/${encodeURIComponent(item.key)}">
-        <strong>${esc(item.name)}</strong><span>${esc(item.goal)}</span>
-        <small>${esc(chartIndex[item.key]?.[1] || item.data)}</small>${workIcon('arrow')}
-      </a>`).join('')}
-      ${samples.length ? '' : '<p>这一分类暂无图表。</p>'}
+      ${samples.length ? chartGallery(samples, item => chartMedia(item)) : '<p>这一分类暂无图表。</p>'}
       ${workLink('查看基础图表 →', '#charts/basic')}
     </section>${workFooter()}</div>`;
 }
