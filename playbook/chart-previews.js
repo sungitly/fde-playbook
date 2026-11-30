@@ -1,7 +1,6 @@
 // The gallery and its interactive detail pages share these illustrative datasets.
 const { renderChartPreview, bindChartPreview, mountRankStory } = (() => {
   const colors = ['#3d529c', '#b15438', '#309478'];
-  const flowInks = ['#344c72', '#667e9b', '#9caebf'];
   const sectors = [
     { name: '储能', nodes: ['固态电池', '负极材料', '电池管理', '热管理', '快充'] },
     { name: '智算', nodes: ['芯片封装', '边缘计算', '模型压缩', '并行计算', '智能调度'] },
@@ -25,15 +24,129 @@ const { renderChartPreview, bindChartPreview, mountRankStory } = (() => {
     ['感知', '光学感知', '视觉', 8], ['感知', '光学感知', '激光', 6],
     ['感知', '多源融合', '校准', 6], ['感知', '多源融合', '配准', 4]
   ];
-  const routes = [
-    ['检索', '自动提取', '采纳', 26], ['检索', '自动提取', '待补充', 9],
-    ['检索', '人工复核', '采纳', 12], ['检索', '人工复核', '归档', 5],
-    ['订阅', '自动提取', '采纳', 10], ['订阅', '自动提取', '待补充', 5],
-    ['订阅', '人工复核', '采纳', 8], ['订阅', '人工复核', '归档', 7],
-    ['上传', '自动提取', '待补充', 4], ['上传', '人工复核', '采纳', 8],
-    ['上传', '人工复核', '归档', 6]
+  // DECC energy.csv via D3 Sankey /2. Layout precomputed with d3-sankey 0.12.3.
+  // Node fields: name, x, top, bottom, category color.
+  const energyNodes = [
+    ["Agricultural 'waste'",1,133.277,150.841,"#1f77b4"],
+    ["Bio-conversion",131.143,137.968,192.733,"#ff7f0e"],
+    ["Liquid",261.286,470.193,561.38,"#2ca02c"],
+    ["Losses",912,5,128.677,"#d62728"],
+    ["Solid",261.286,148.419,211.429,"#9467bd"],
+    ["Gas",261.286,255.11,283.849,"#8c564b"],
+    ["Biofuel imports",1,590.072,595,"#e377c2"],
+    ["Biomass imports",1,225.394,230.322,"#7f7f7f"],
+    ["Coal imports",1,250.938,252.573,"#bcbd22"],
+    ["Coal",131.143,234.512,245.153,"#bcbd22"],
+    ["Coal reserves",1,262.573,271.58,"#bcbd22"],
+    ["District heating",521.571,205.737,216.907,"#17becf"],
+    ["Industry",912,209.224,289.335,"#1f77b4"],
+    ["Heating and cooling - commercial",912,378.546,397.438,"#ff7f0e"],
+    ["Heating and cooling - homes",912,299.335,351.744,"#ff7f0e"],
+    ["Electricity grid",521.571,231.838,361.187,"#2ca02c"],
+    ["Over generation / exports",912,138.677,153.385,"#d62728"],
+    ["H2 conversion",651.714,348.784,352.606,"#9467bd"],
+    ["Road transport",912,427.637,455.029,"#8c564b"],
+    ["Agriculture",912,361.744,363.297,"#e377c2"],
+    ["Rail transport",912,407.438,409.166,"#7f7f7f"],
+    ["Lighting & appliances - commercial",912,163.385,176.059,"#bcbd22"],
+    ["Lighting & appliances - homes",912,186.059,199.224,"#bcbd22"],
+    ["Gas imports",1,313.714,319.448,"#8c564b"],
+    ["Ngas",131.143,320.27,337.583,"#17becf"],
+    ["Gas reserves",1,340.433,352.012,"#8c564b"],
+    ["Thermal generation",391.429,9.485,205.491,"#1f77b4"],
+    ["Geothermal",1,302.727,303.714,"#ff7f0e"],
+    ["H2",781.857,352.4,355.342,"#9467bd"],
+    ["Hydro",1,329.448,330.433,"#2ca02c"],
+    ["International shipping",912,465.029,483.15,"#d62728"],
+    ["Domestic aviation",912,493.15,495.186,"#9467bd"],
+    ["International aviation",912,505.186,534.23,"#d62728"],
+    ["National navigation",912,544.23,548.908,"#8c564b"],
+    ["Marine algae",1,240.322,240.938,"#e377c2"],
+    ["Nuclear",1,5,123.277,"#7f7f7f"],
+    ["Oil imports",1,483.897,554.906,"#bcbd22"],
+    ["Oil",131.143,476.534,562.709,"#bcbd22"],
+    ["Oil reserves",1,564.906,580.072,"#bcbd22"],
+    ["Other waste",1,196.469,215.394,"#17becf"],
+    ["Pumped heat",1,436.766,473.897,"#1f77b4"],
+    ["Solar PV",131.143,255.153,263.588,"#ff7f0e"],
+    ["Solar Thermal",131.143,273.588,276.3,"#ff7f0e"],
+    ["Solar",1,281.58,292.727,"#ff7f0e"],
+    ["Tidal",1,362.012,363.343,"#2ca02c"],
+    ["UK land based bioenergy",1,160.841,186.469,"#d62728"],
+    ["Wave",1,373.343,376.02,"#9467bd"],
+    ["Wind",1,386.02,426.766,"#8c564b"]
   ];
-
+  // Link fields: source and target indices, TWh, exit and entry heights, band width.
+  const energyLinks = [
+    [0,1,124.729,142.059,146.75,17.563],
+    [1,2,0.597,192.691,470.235,0.084],
+    [1,3,26.862,139.859,117.727,3.782],
+    [1,4,280.322,161.487,168.155,39.472],
+    [1,5,81.144,186.936,260.823,11.426],
+    [6,2,35,592.536,558.915,4.928],
+    [7,4,35,227.858,198.323,4.928],
+    [8,9,11.606,251.755,235.329,1.634],
+    [10,9,63.965,267.076,240.65,9.007],
+    [9,4,75.571,239.833,206.108,10.641],
+    [11,12,10.639,206.486,216.518,1.498],
+    [11,13,22.505,215.322,380.131,3.169],
+    [11,14,46.184,210.486,302.586,6.503],
+    [15,16,104.453,247.175,146.031,14.708],
+    [15,14,113.726,340.376,313.845,16.014],
+    [15,17,27.14,330.459,350.695,3.822],
+    [15,12,342.165,304.458,241.357,48.18],
+    [15,18,37.797,358.526,430.298,5.322],
+    [15,19,4.412,348.694,362.179,0.621],
+    [15,13,40.858,351.881,384.592,5.753],
+    [15,3,56.691,235.829,123.61,7.983],
+    [15,20,7.863,355.311,407.991,1.107],
+    [15,21,90.008,260.866,169.722,12.674],
+    [15,22,93.494,273.785,192.642,13.165],
+    [23,24,40.719,316.581,323.137,5.734],
+    [25,24,82.233,346.222,331.793,11.579],
+    [5,13,0.129,283.84,387.477,0.018],
+    [5,3,1.401,255.209,127.7,0.197],
+    [5,26,151.891,266.001,194.797,21.388],
+    [5,19,2.096,283.683,362.637,0.295],
+    [5,12,48.58,280.115,268.867,6.841],
+    [27,15,7.013,303.22,314.766,0.988],
+    [17,28,20.897,351.135,353.871,2.943],
+    [17,3,6.242,349.224,128.238,0.879],
+    [28,18,20.897,353.871,434.431,2.943],
+    [29,15,6.995,329.94,315.753,0.985],
+    [2,12,121.066,478.716,280.811,17.047],
+    [2,30,128.69,516.561,474.089,18.121],
+    [2,18,135.835,497.937,445.465,19.127],
+    [2,31,14.458,526.64,494.168,2.036],
+    [2,32,206.267,542.18,519.708,29.045],
+    [2,19,3.64,487.496,363.041,0.513],
+    [2,33,33.218,559.041,546.569,4.677],
+    [2,20,4.413,488.063,408.856,0.621],
+    [34,1,4.375,240.63,192.425,0.616],
+    [24,5,122.952,328.926,275.192,17.313],
+    [35,26,839.978,64.139,68.624,118.277],
+    [36,37,504.287,519.402,512.039,71.009],
+    [38,37,107.703,572.489,555.126,15.166],
+    [37,2,611.99,519.622,513.364,86.174],
+    [39,4,56.587,211.41,191.875,7.968],
+    [39,1,77.81,201.948,186.638,10.956],
+    [40,14,193.026,450.356,338.154,27.18],
+    [40,13,70.672,468.922,392.462,9.951],
+    [41,15,59.901,259.37,310.055,8.435],
+    [42,14,19.263,274.944,323.208,2.712],
+    [43,42,19.263,291.37,274.944,2.712],
+    [43,41,59.901,285.797,259.37,8.435],
+    [4,19,0.882,211.366,361.806,0.124],
+    [4,26,400.12,176.589,155.933,56.341],
+    [4,12,46.477,208.032,212.496,6.544],
+    [26,15,525.531,168.491,268.838,74],
+    [26,3,787.129,64.903,60.418,110.836],
+    [26,11,79.329,125.906,211.322,11.17],
+    [44,15,9.452,362.677,316.911,1.331],
+    [45,1,182.01,173.655,168.346,25.629],
+    [46,15,19.013,374.682,318.915,2.677],
+    [47,15,289.366,406.393,340.626,40.746]
+  ];
   const sum = (rows, column) => rows.reduce((total, row) => total + row[column], 0);
   const unique = (rows, column) => [...new Set(rows.map(row => row[column]))];
   const point = (cx, cy, r, angle) => {
@@ -136,53 +249,27 @@ const { renderChartPreview, bindChartPreview, mountRankStory } = (() => {
   }
 
   function sankeyView(selection) {
-    const x = [67, 240, 412], width = 10, unit = 1.58;
-    const names = [0, 1, 2].map(col => unique(routes, col));
-    const order = (a, b) => a - b;
-    const positions = [0, 1, 2].map(col => {
-      const group = {};
-      const span = sum(routes, 3) * unit + 18 * (names[col].length - 1);
-      let top = 152 - span / 2;
-      names[col].forEach(node => {
-        const ids = routes.map((_, i) => i).filter(i => routes[i][col] === node);
-        if (col === 0) ids.sort((a,b) => names[1].indexOf(routes[a][1]) - names[1].indexOf(routes[b][1]) || order(a,b));
-        if (col === 1) ids.sort((a,b) => names[0].indexOf(routes[a][0]) - names[0].indexOf(routes[b][0]) || order(a,b));
-        if (col === 2) ids.sort((a,b) => names[1].indexOf(routes[a][1]) - names[1].indexOf(routes[b][1]) || order(a,b));
-        const y = top, slices = {};
-        ids.forEach(i => { const h = routes[i][3] * unit; slices[i] = top + h / 2; top += h; });
-        group[node] = { y, h: top - y, slices };
-        top += 18;
-      });
-      return group;
+    const rows = [];
+    const gradients = [];
+    const paths = energyLinks.map(([from,to,value,y0,y1,width],i) => {
+      const [source,left,,,start] = energyNodes[from];
+      const [target,right,,,end] = energyNodes[to];
+      const x = left + 15, mid = (x + right) / 2;
+      const visible = !selection || source === selection || target === selection;
+      if (visible) rows.push([source,target,value]);
+      gradients.push(`<linearGradient id="energy-flow-${i}" gradientUnits="userSpaceOnUse" x1="${x}" x2="${right}"><stop stop-color="${start}"/><stop offset="1" stop-color="${end}"/></linearGradient>`);
+      return `<path d="M${x} ${y0} C${mid} ${y0} ${mid} ${y1} ${right} ${y1}" fill="none" stroke="url(#energy-flow-${i})" stroke-width="${Math.max(1,width)}" opacity="${visible ? .5 : .035}"><title>${source} → ${target} · ${value} TWh</title></path>`;
     });
-    const matches = row => !selection || row.slice(0, 3).includes(selection);
-    const rows = routes.filter(matches);
-    const links = routes.map((row, id) => {
-      const color = flowInks[names[0].indexOf(row[0])];
-      return [0, 1].map(col => {
-        const from = positions[col][row[col]].slices[id], to = positions[col+1][row[col+1]].slices[id];
-        const a = x[col] + width / 2, b = x[col+1] - width / 2, mid = (a+b)/2;
-        return `<path d="M${a},${from} C${mid},${from} ${mid},${to} ${b},${to}" fill="none" stroke="${color}" stroke-width="${row[3]*unit}" opacity="${matches(row) ? .85 : .1}"><title>${row.slice(0,3).join(' → ')} · ${row[3]} 项任务</title></path>`;
-      }).join('');
-    }).join('');
-    const blocks = names.map((column, i) => {
-      const header = textAt(x[i], 20, ['来源', '处理', '结果'][i], 13, 'class="pv-stage-label"');
-      return header + column.map((name, j) => {
-        const { y, h } = positions[i][name];
-        const count = sum(rows.filter(row => row[i] === name), 3);
-        const color = i === 0 ? flowInks[j] : '#606b71';
-        const labelX = i === 0 ? x[i] - 10 : i === 2 ? x[i] + 10 : x[i];
-        const anchor = ['end', 'middle', 'start'][i];
-        const labelY = i === 1 ? y - 8 : y + h/2 - 4;
-        return `<g data-pv-choice="${name}" opacity="${count ? 1 : .32}"><title>${name} · ${count} 项</title>
-          <rect x="${x[i]-width/2}" y="${y}" width="${width}" height="${h}" rx="2" fill="${color}"/>
-          <text x="${labelX}" y="${labelY}" text-anchor="${anchor}" font-size="12" class="pv-node-label">${name}</text>
-          ${i === 1 ? '' : `<text x="${labelX}" y="${labelY+16}" text-anchor="${anchor}" font-size="11">${count}</text>`}</g>`;
-      }).join('');
-    }).join('');
-    return { drawing: links + blocks, legend: swatches(names[0], '', flowInks),
-      readout: selection ? `经过${selection} · ${sum(rows,3)} 项任务，${rows.length} 条路径` : `${sum(routes,3)} 项任务 · 颜色跟随来源，带宽表示任务数`,
-      rows };
+    const neighbors = new Set(rows.flatMap(([a,b])=>[a,b]));
+    const blocks = energyNodes.map(([name,x,top,bottom,color])=>{
+      const onLeft = x < 464;
+      return `<g data-pv-choice="${name}" opacity="${neighbors.has(name)?1:.19}"><title>${name}</title>
+        <rect x="${x}" y="${top}" width="15" height="${bottom-top}" fill="${color}" stroke="#141414"/>
+        <text x="${onLeft?x+21:x-6}" y="${(top+bottom)/2}" dy=".35em" text-anchor="${onLeft?'start':'end'}">${name}</text></g>`;
+    });
+    return {viewBox:'-3 0 934 600', drawing:`<defs>${gradients.join('')}</defs>${paths.join('')}${blocks.join('')}`,
+      legend:'能源流量 · TWh', readout:selection ? `${selection} · ${rows.length} 条相邻流向` : '点选节点，查看它的直接流入与流出。',
+      rows};
   }
 
   const topics = ['材料', '工艺', '检测', '控制'];
@@ -308,15 +395,15 @@ const { renderChartPreview, bindChartPreview, mountRankStory } = (() => {
       draw: sunburstView
     },
     sankey: {
-      label: '任务流向', filter: '追踪节点', columns: ['来源', '处理方式', '结果', '任务数'],
-      groups: ['来源', '处理方式', '结果'].map((name, col) => [name, unique(routes, col)]),
+      label: '能源供应、转换与消费', filter: '追踪节点', columns: ['来源', '去向', '流量（TWh）'],
+      groups: [['能源节点', unique(energyNodes, 0).sort()]],
       draw: sankeyView
     }
   };
 
   function illustration(view, label, expandRadial) {
     const box = expandRadial ? '50 -18 380 320' : '0 -18 480 320';
-    return `<svg class="pv-svg" viewBox="${box}" role="img" aria-label="${label}，示例数据">${view.drawing}</svg>`;
+    return `<svg class="pv-svg" viewBox="${view.viewBox || box}" role="img" aria-label="${label}，示例数据">${view.drawing}</svg>`;
   }
   function dataRows(rows) {
     return rows.map(row => '<tr>' + row.map(value => `<td>${value}</td>`).join('') + '</tr>').join('');
@@ -331,7 +418,7 @@ const { renderChartPreview, bindChartPreview, mountRankStory } = (() => {
       ${interactive ? `<div class="pv-controls"><label>${spec.filter}<select class="pv-select"><option value="">全部</option>${options()}</select></label>
           <button type="button" class="pv-return" disabled>${chart.key === 'zoom-sunburst' ? '返回上层' : '显示全部'}</button></div>` : ''}
       <div class="pv-stage"><div class="pv-illustration">${illustration(view, spec.label, interactive && ['edge-bundle','zoom-sunburst'].includes(chart.key))}</div>
-        <div class="pv-foot"><div class="pv-keys">${view.legend}</div><span class="pv-sample-note">示例数据</span></div>
+        <div class="pv-foot"><div class="pv-keys">${view.legend}</div><span class="pv-sample-note">${chart.key === "sankey" ? "DECC · 经 D3 收录" : "示例数据"}</span></div>
       </div>
       ${interactive ? `<div class="pv-readout" role="status">${view.readout}</div>
         <details class="pv-data"><summary>查看示例数据</summary><div class="pv-data-scroll">

@@ -72,3 +72,13 @@ iframe.archived-chart { height: min(65vh, 640px); }
 #chart-index {font-size:clamp(20px,2vw,30px);margin:36px 0 16px}
 @media(max-width:950px){.rank-story{grid-template-columns:1fr 2fr}.rank-detail{grid-column:1/-1}.rank-detail ol{display:flex;gap:18px}.rank-detail li{flex:1}}
 @media(max-width:620px){.rank-story{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 14px}.rank-intro h2 br{display:none}.rank-intro h2{margin:7px 0}.rank-detail ol{display:block}.rank-detail{grid-column:auto}.rank-plot svg{margin-block:6px}.rank-years button{padding-inline:6px}}
+
+.pv-preview[data-chart-preview="sankey"] .pv-stage {background:white}
+.pv-preview[data-chart-preview="sankey"] .pv-svg text {font:10px Arial,sans-serif;fill:#161616}
+.pv-preview[data-chart-preview="sankey"] .pv-svg path {mix-blend-mode:multiply}
+.chart-feature-detail:has([data-chart-preview="sankey"]) {grid-template-columns:minmax(0,1fr)}
+.pv-interactive[data-chart-preview="sankey"] .pv-svg {max-height:76vh}
+@media(max-width:680px) {
+  .pv-interactive[data-chart-preview="sankey"] .pv-illustration {overflow-x:auto}
+  .pv-interactive[data-chart-preview="sankey"] .pv-svg {min-width:760px;max-height:none}
+}
