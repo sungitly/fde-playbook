@@ -410,6 +410,18 @@ function basicChartPage(chart) {
 }
 
 function chartMedia(chart, detail = false) {
+  if (chart.figures?.length) {
+    if (!detail) {
+      const cover = chart.figures[0];
+      return `<img class="archived-chart chart-original" loading="lazy" src="${esc(chart.cover || cover.src)}" alt="${esc(cover.caption)}">`;
+    }
+    return chart.figures.map(figure => `<figure class="chart-original-figure">
+      <a href="${esc(figure.src)}" target="_blank" rel="noopener noreferrer" aria-label="查看原图 · ${esc(figure.caption)}">
+        <img class="archived-chart" src="${esc(figure.src)}" alt="${esc(figure.caption)}">
+      </a><figcaption><span>${esc(figure.caption)}</span> ${workLink('来源', figure.url)} ${workLink('放大原图', figure.src)}</figcaption>
+    </figure>`).join('') + (chart.preview.type === 'renderer'
+      ? `<details><summary>试用交互示例</summary>${renderChartPreview(chart, true)}</details>` : '');
+  }
   const media = chart.preview;
   if (media.type === 'plate') return `<img class="archived-chart chart-plate" src="chart-plates/${encodeURIComponent(chart.key)}.svg" alt="${esc(chart.goal)}" ${detail ? '' : 'loading="lazy"'}>`;
   if (media.type === 'renderer') return renderChartPreview(chart, detail);

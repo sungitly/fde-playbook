@@ -235,3 +235,9 @@
 .chart-layer > p { margin: 0 0 1rem; color: var(--muted); }
 .chart-feature-stage .chart-plate { width: 100%; display: block; }
 .chart-gallery-preview:has(.chart-plate) { background: #f8f7f2; }
+
+.chart-gallery-preview:has(.chart-original) { background: white; }
+.chart-original-figure { margin: 0 0 1.75rem; }
+.chart-original-figure > a { display: block; background: white; cursor: zoom-in; }
+.chart-original-figure figcaption { display: flex; flex-wrap: wrap; gap: .75rem; align-items: baseline; padding-block: .65rem; }
+.chart-original-figure figcaption span { flex: 1 1 60%; overflow-wrap: anywhere; }

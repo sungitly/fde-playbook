@@ -4,21 +4,33 @@
     "name": "专利技术地形图",
     "layer": "macro",
     "group": "distribution",
-    "goal": "哪些技术方向形成密集的专利群？",
-    "fit": "峰高表示局部文档密度，距离表示内容相似程度。叠加申请人后可以比较布局。",
-    "data": "文档相似度、二维投影坐标、申请人。",
+    "goal": "加拿大页岩油气专利集中在哪些技术主题？",
+    "fit": "从地形上的关键词辨认催化剂、水基井筒等技术群，再看周围专利点的密集程度。",
+    "data": "专利文本、相似度布局坐标、局部密度和聚类关键词。",
     "aliases": [
       "3D Knowledge Landscape",
       "Knowledge Landscape"
     ],
     "source": {
-      "label": "PatSnap 操作图解",
-      "url": "https://help.patsnap.com/hc/en-us/articles/115000409785-Landscape-Getting-Started-Guide"
+      "label": "查看发布方原文",
+      "url": "https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/publications/patent-landscape-reports-shale-and-oil-gas/v-filing-activity-cipo-patent-landscape-report-shale-oil-and-gas"
     },
     "preview": {
-      "type": "plate",
-      "id": "landscape"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/landscape/research-b-37.jpg",
+        "caption": "加拿大知识产权局 · 页岩油气专利地形（图 20）",
+        "url": "https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/publications/patent-landscape-reports-shale-and-oil-gas/v-filing-activity-cipo-patent-landscape-report-shale-oil-and-gas"
+      },
+      {
+        "src": "assets/charts/landscape/research-a-19.webp",
+        "caption": "地形风格插画 · 立体等高线",
+        "url": "https://medium.com/%40samuelkollat/the-art-of-detachment-the-key-to-productivity-3562d64b9feb"
+      }
+    ],
+    "cover": "assets/charts/landscape/reference-cover.webp"
   },
   {
     "key": "cluster-map",
@@ -36,9 +48,16 @@
       "url": "https://app.vosviewer.com/docs/examples/#co-occurrence-network-of-terms-in-scientometric-journals"
     },
     "preview": {
-      "type": "plate",
-      "id": "cluster-map"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/cluster-map/research-a-16.jpg",
+        "caption": "Quid · 专利主题聚类网络",
+        "url": "https://www.researchgate.net/figure/Quids-network-map-visualization-of-patents_fig1_330372866"
+      }
+    ],
+    "cover": "assets/charts/cluster-map/reference-cover.webp"
   },
   {
     "key": "graph-3d",
@@ -57,9 +76,21 @@
       "url": "https://helpcenter.kineviz.com/user-guides/v2.x/g-user/intro-overview.html"
     },
     "preview": {
-      "type": "plate",
-      "id": "graph-3d"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/graph-3d/graphxr-interface.png",
+        "caption": "Kineviz GraphXR · 官方图探索界面",
+        "url": "https://helpcenter.kineviz.com/user-guides/v2.x/g-user/intro-overview.html"
+      },
+      {
+        "src": "assets/charts/graph-3d/research-a-7.jpg",
+        "caption": "Imperial College London · 知识图谱概念插画",
+        "url": "https://www.imperial.ac.uk/news/244039/how-simple-question-answering-improve-accuracy/"
+      }
+    ],
+    "cover": "assets/charts/graph-3d/reference-cover.webp"
   },
   {
     "key": "parallel",
@@ -77,9 +108,21 @@
       "url": "https://observablehq.com/@d3/parallel-coordinates"
     },
     "preview": {
-      "type": "plate",
-      "id": "parallel"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/parallel/research-a-13.jpg",
+        "caption": "VizHub · 可刷选的平行坐标",
+        "url": "https://vizhub.com/curran/parallel-coordinates-with-brushing"
+      },
+      {
+        "src": "assets/charts/parallel/research-b-33.png",
+        "caption": "pandas · 不同类别的平行坐标",
+        "url": "https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html"
+      }
+    ],
+    "cover": "assets/charts/parallel/reference-cover.webp"
   },
   {
     "key": "edge-bundle",
@@ -105,7 +148,15 @@
       "type": "renderer",
       "id": "edge-bundle"
     },
-    "layer": "relation"
+    "layer": "relation",
+    "figures": [
+      {
+        "src": "assets/charts/edge-bundle/research-a-5.jpg",
+        "caption": "层级依赖关系 · 边捆绑",
+        "url": "https://www.pinterest.com/pin/visualizing-dependencies-with-hierarchical-edge-bundling--166562886195510005/"
+      }
+    ],
+    "cover": "assets/charts/edge-bundle/reference-cover.webp"
   },
   {
     "key": "zoom-sunburst",
@@ -130,15 +181,28 @@
       "type": "renderer",
       "id": "zoom-sunburst"
     },
-    "layer": "macro"
+    "layer": "macro",
+    "figures": [
+      {
+        "src": "assets/charts/zoom-sunburst/research-a-0.png",
+        "caption": "华盛顿大学 · 层级分类旭日图",
+        "url": "https://faculty.washington.edu/otoomet/info201-book/lists.html"
+      },
+      {
+        "src": "assets/charts/zoom-sunburst/research-b-41.jpg",
+        "caption": "CaLiGraph · 知识分类的径向层次",
+        "url": "https://journals.sagepub.com/doi/10.1177/22104968251361349"
+      }
+    ],
+    "cover": "assets/charts/zoom-sunburst/reference-cover.webp"
   },
   {
     "key": "sankey",
-    "name": "能源流向桑基图",
+    "name": "桑基图",
     "group": "flow",
-    "goal": "能源从哪里来，经过哪些转换，最终去了哪里？",
-    "fit": "从 Nuclear 或 Oil imports 出发，沿流带看能源如何转换、消耗与损失。带宽表示流量，颜色从起点过渡到终点。做技术转移或流程分析时也可以借用这一画法。",
-    "data": "每条记录包含起点、终点和同一单位的流量。本例使用 D3 收录的英国能源与气候变化部（DECC）能源情景数据，单位为太瓦时（TWh）。相邻节点间的汇总量不能还原逐条完整路径。",
+    "goal": "哪些研究成果流向了哪些专利领域？",
+    "fit": "ALBA 按带宽展示科研成果与引用专利间的流向。团队可借用这种布局展现从论文到专利、从技术到应用的去向；下方交互示例使用能源数据。",
+    "data": "起点、终点、流量与一致的计量单位。同一层节点的口径需要一致。",
     "aliases": [
       "转化路径",
       "任务流向",
@@ -157,7 +221,15 @@
       "type": "renderer",
       "id": "sankey"
     },
-    "layer": "relation"
+    "layer": "relation",
+    "figures": [
+      {
+        "src": "assets/charts/sankey/research-a-12.png",
+        "caption": "ALBA 同步加速器 · 专利引用流向",
+        "url": "https://www.cells.es/en/public/news/alba-synchrotron-growing-innovation-impact-more-than-4-500-patents-citing-its-publications"
+      }
+    ],
+    "cover": "assets/charts/sankey/reference-cover.webp"
   },
   {
     "key": "upset",
@@ -343,9 +415,21 @@
       "url": "https://observablehq.com/@d3/treemap"
     },
     "preview": {
-      "type": "plate",
-      "id": "treemap"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/treemap/research-b-42.jpg",
+        "caption": "WIPO · 科技集群与专利技术",
+        "url": "https://www.wipo.int/en/web/global-innovation-index/w/blog/2024/gii-2024-science-technology-cluster-results"
+      },
+      {
+        "src": "assets/charts/treemap/research-a-1.jpg",
+        "caption": "Nature · 美国科学研究全景",
+        "url": "https://www.nature.com/immersive/d41586-026-00088-9/index.html"
+      }
+    ],
+    "cover": "assets/charts/treemap/reference-cover.webp"
   },
   {
     "key": "icicle",
@@ -363,9 +447,21 @@
       "url": "https://observablehq.com/@d3/icicle"
     },
     "preview": {
-      "type": "plate",
-      "id": "icicle"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/icicle/research-a-2.png",
+        "caption": "Chris Nguyen · 各部门的薪酬层级",
+        "url": "https://datacorner.medium.com/data-dissection-the-icicle-chart-a4ba3f534a29"
+      },
+      {
+        "src": "assets/charts/icicle/research-b-44.jpg",
+        "caption": "层级可视化 · 冰柱图示例",
+        "url": "https://www.slideserve.com/steve/lecture-16-visualizations-summary-powerpoint-ppt-presentation"
+      }
+    ],
+    "cover": "assets/charts/icicle/reference-cover.webp"
   },
   {
     "key": "radial-tree",
@@ -383,17 +479,24 @@
       "url": "https://observablehq.com/@d3/radial-dendrogram"
     },
     "preview": {
-      "type": "plate",
-      "id": "radial-tree"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/radial-tree/research-a-3.jpg",
+        "caption": "Flourish · 径向树",
+        "url": "https://public.flourish.studio/visualisation/20953644/"
+      }
+    ],
+    "cover": "assets/charts/radial-tree/reference-cover.webp"
   },
   {
     "key": "dendrogram",
     "name": "树状聚类图",
     "layer": "macro",
     "group": "hierarchy",
-    "goal": "哪些文献群最先并为同一类？",
-    "fit": "沿合并路径从叶端读到共同分支。若表示聚类距离，需保留合并高度。",
+    "goal": "一个分类体系从根节点分出哪些支系？",
+    "fit": "沿分叉追踪父类与子类。原图用树状布局组织分类；做统计聚类时，可以进一步用合并高度表达距离。",
     "data": "叶节点、父子关系，可选合并距离。",
     "aliases": [
       "Dendrogram"
@@ -403,9 +506,16 @@
       "url": "https://d3js.org/d3-hierarchy/cluster"
     },
     "preview": {
-      "type": "plate",
-      "id": "dendrogram"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/dendrogram/research-b-43.jpg",
+        "caption": "数据树 · 分支层级的历史案例",
+        "url": "https://hyperallergic.com/hundreds-of-years-of-data-growing-on-trees/"
+      }
+    ],
+    "cover": "assets/charts/dendrogram/reference-cover.webp"
   },
   {
     "key": "force-network",
@@ -423,9 +533,21 @@
       "url": "https://observablehq.com/@d3/force-directed-graph"
     },
     "preview": {
-      "type": "plate",
-      "id": "force-network"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/force-network/research-b-24.png",
+        "caption": "Exness · 问卷主题与文本聚类",
+        "url": "https://medium.com/exness-blog/topic-modeling-for-surveys-or-how-we-solved-the-problem-of-text-clustering-with-lda-ef4896e6f905"
+      },
+      {
+        "src": "assets/charts/force-network/research-a-4.png",
+        "caption": "Diana Ow · 大规模力导向网络",
+        "url": "https://dianaow.com/posts/pixijs-d3-graph"
+      }
+    ],
+    "cover": "assets/charts/force-network/reference-cover.webp"
   },
   {
     "key": "chord",
@@ -443,9 +565,21 @@
       "url": "https://observablehq.com/@d3/chord-diagram"
     },
     "preview": {
-      "type": "plate",
-      "id": "chord"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/chord/research-b-26.jpg",
+        "caption": "WIPO 专利分析手册 · 分类之间的连接",
+        "url": "https://wipo-analytics.github.io/handbook2022/classification.html"
+      },
+      {
+        "src": "assets/charts/chord/research-a-6.png",
+        "caption": "Flourish · 弦带与分组",
+        "url": "https://public.flourish.studio/visualisation/85221/"
+      }
+    ],
+    "cover": "assets/charts/chord/reference-cover.webp"
   },
   {
     "key": "arc",
@@ -463,9 +597,16 @@
       "url": "https://observablehq.com/@d3/arc-diagram"
     },
     "preview": {
-      "type": "plate",
-      "id": "arc"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/arc/research-b-27.jpg",
+        "caption": "The Data Viz Club · 弧线关系图",
+        "url": "https://thedatavizclub.github.io/portfolio/hilary_vis1/"
+      }
+    ],
+    "cover": "assets/charts/arc/reference-cover.webp"
   },
   {
     "key": "stream",
@@ -483,9 +624,16 @@
       "url": "https://observablehq.com/@d3/streamgraph"
     },
     "preview": {
-      "type": "plate",
-      "id": "stream"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/stream/research-a-8.png",
+        "caption": "Theia Insights · 企业业务随时间分化",
+        "url": "https://www.omegapoint.ai/insights/the-rise-of-conglomerates-2-0-decoding-business-evolution-through-theia-insights-industry-classification-tiic"
+      }
+    ],
+    "cover": "assets/charts/stream/reference-cover.webp"
   },
   {
     "key": "evolution",
@@ -503,9 +651,16 @@
       "url": "https://timeline.knightlab.com/"
     },
     "preview": {
-      "type": "plate",
-      "id": "evolution"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/evolution/research-a-9.jpg",
+        "caption": "Hopeful Monsters · 技术树演进全图",
+        "url": "https://www.hopefulmons.com/p/tech-tree-updates-and-similar-projects"
+      }
+    ],
+    "cover": "assets/charts/evolution/reference-cover.webp"
   },
   {
     "key": "alluvial",
@@ -523,9 +678,21 @@
       "url": "https://rawgraphs.io/learning/how-to-make-an-alluvial-diagram"
     },
     "preview": {
-      "type": "plate",
-      "id": "alluvial"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/alluvial/research-a-10.jpg",
+        "caption": "世界经济论坛 · 未来岗位迁移",
+        "url": "https://www.weforum.org/stories/2025/05/from-data-to-action-this-tool-will-help-you-navigate-the-future-of-jobs/"
+      },
+      {
+        "src": "assets/charts/alluvial/research-b-29.jpg",
+        "caption": "技术文献综述 · 研究主题跨期迁移",
+        "url": "https://www.mdpi.com/2079-9292/12/5/1102"
+      }
+    ],
+    "cover": "assets/charts/alluvial/reference-cover.webp"
   },
   {
     "key": "animated-bubbles",
@@ -533,7 +700,7 @@
     "layer": "deep",
     "group": "trend",
     "goal": "竞争者在规模增长时如何改变位置？",
-    "fit": "在固定坐标系播放年份，追踪同一主体的位置与气泡面积。",
+    "fit": "研究配图保留了技术趋势气泡的大小、坐标与图例。下方 Observable 动态原作展示固定坐标系中气泡如何随年份移动。",
     "data": "主体、年份、横纵指标和规模。",
     "aliases": [
       "Animated Bubble Chart"
@@ -543,9 +710,16 @@
       "url": "https://observablehq.com/@mbostock/the-wealth-health-of-nations"
     },
     "preview": {
-      "type": "plate",
-      "id": "animated-bubbles"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/animated-bubbles/research-a-11.jpg",
+        "caption": "McKinsey 技术趋势 · 气泡图静帧",
+        "url": "https://www.izaro.com/un-informe-de-mckinsey-technology-council-analiza-las-14-tendencias-tecnologicas-que-impulsaran-la-productividad-y-el-crecimiento-de-las-empresas/c-1713086058/"
+      }
+    ],
+    "cover": "assets/charts/animated-bubbles/reference-cover.webp"
   },
   {
     "key": "correlation",
@@ -564,9 +738,21 @@
       "url": "https://seaborn.pydata.org/examples/many_pairwise_correlations.html"
     },
     "preview": {
-      "type": "plate",
-      "id": "correlation"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/correlation/research-b-35.png",
+        "caption": "WIPO 专利分析手册 · 专利分类矩阵",
+        "url": "https://wipo-analytics.github.io/handbook2022/classification.html"
+      },
+      {
+        "src": "assets/charts/correlation/research-a-14.png",
+        "caption": "Embeddable · 相关系数与色阶",
+        "url": "https://embeddable.com/blog/sigma-data-visualization"
+      }
+    ],
+    "cover": "assets/charts/correlation/reference-cover.webp"
   },
   {
     "key": "bubble-matrix",
@@ -584,9 +770,21 @@
       "url": "https://ej2.syncfusion.com/documentation/heatmap-chart/bubble-heatmap"
     },
     "preview": {
-      "type": "plate",
-      "id": "bubble-matrix"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/bubble-matrix/research-a-15.jpg",
+        "caption": "气泡矩阵 · 面积与颜色双编码",
+        "url": "https://blog.csdn.net/qq_26447137/article/details/134499168"
+      },
+      {
+        "src": "assets/charts/bubble-matrix/research-b-32.jpg",
+        "caption": "BCG X · 个性化营销气泡矩阵",
+        "url": "https://www.bcg.com/x/product-library/fabriq-marketing-personalization-platform"
+      }
+    ],
+    "cover": "assets/charts/bubble-matrix/reference-cover.webp"
   },
   {
     "key": "density",
@@ -605,9 +803,21 @@
       "url": "https://observablehq.com/@d3/density-contours"
     },
     "preview": {
-      "type": "plate",
-      "id": "density"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/density/research-b-36.jpg",
+        "caption": "VALUENEX Radar · 技术主题密集区",
+        "url": "https://www.valuenex.com/jp/valuenex-radar"
+      },
+      {
+        "src": "assets/charts/density/research-a-18.jpg",
+        "caption": "Observable · 等值线密度分布",
+        "url": "https://observablehq.com/collection/%40observablehq/data-visualization-examples"
+      }
+    ],
+    "cover": "assets/charts/density/reference-cover.webp"
   },
   {
     "key": "voronoi-tree",
@@ -625,9 +835,16 @@
       "url": "https://github.com/Kcnarf/d3-voronoi-treemap"
     },
     "preview": {
-      "type": "plate",
-      "id": "voronoi-tree"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/voronoi-tree/research-a-17.png",
+        "caption": "多边形树图 · 层级分区",
+        "url": "https://cse512-14w.github.io/fp-plvines-djpeter/"
+      }
+    ],
+    "cover": "assets/charts/voronoi-tree/reference-cover.webp"
   },
   {
     "key": "voronoi",
@@ -635,7 +852,7 @@
     "layer": "macro",
     "group": "distribution",
     "goal": "空间中的任一点最接近哪个技术中心？",
-    "fit": "每个区域内的点都离本区种子最近，边界表示等距位置。",
+    "fit": "分享中的 FoamTree 使用嵌套多边形展示层级分区。要表达最近邻关系，可看下方 D3 Voronoi 实现，由种子点坐标计算等距边界。",
     "data": "同一坐标系中的种子点。",
     "aliases": [
       "Voronoi Diagram"
@@ -645,29 +862,46 @@
       "url": "https://d3js.org/d3-delaunay/voronoi"
     },
     "preview": {
-      "type": "plate",
-      "id": "voronoi"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/voronoi/research-b-38.jpg",
+        "caption": "Carrot Search FoamTree · 层级 Voronoi 分区",
+        "url": "https://carrotsearch.com/foamtree/"
+      }
+    ],
+    "cover": "assets/charts/voronoi/reference-cover.webp"
   },
   {
     "key": "ecosystem",
     "name": "产业生态图",
     "layer": "relation",
     "group": "relation",
-    "goal": "从材料到应用要经过哪些角色？",
-    "fit": "按产业环节排布角色，跨栏连线表示供给或协作。",
-    "data": "环节、参与方、上下游关系。",
+    "goal": "一个行业有哪些工具，各自服务哪个环节？",
+    "fit": "先沿外圈找到业务类别，再向内读供应商标志。同一个品牌可以出现在多个扇区。",
+    "data": "业务类别、供应商名称与标志，以及供应商与类别的多对多关系。",
     "aliases": [
-      "Ecosystem Map"
+      "Ecosystem Map",
+      "生态地图",
+      "供应商地图",
+      "AdviceTech"
     ],
     "source": {
-      "label": "OECD 产业链图 2.1",
-      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/06/mapping-the-semiconductor-value-chain_5ba52971/4154cdbf-en.pdf#page=9"
+      "label": "查看发布方原文",
+      "url": "https://www.netwealth.com.au/web/resources/insights/advicetech-landscape/"
     },
     "preview": {
-      "type": "plate",
-      "id": "ecosystem"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/ecosystem/research-a-20.png",
+        "caption": "Netwealth · 2018 AdviceTech 供应商地图（26 类）",
+        "url": "https://www.netwealth.com.au/web/resources/insights/advicetech-landscape/"
+      }
+    ],
+    "cover": "assets/charts/ecosystem/reference-cover.webp"
   },
   {
     "key": "strategy",
@@ -686,9 +920,21 @@
       "url": "https://mermaid.js.org/syntax/quadrantChart.html"
     },
     "preview": {
-      "type": "plate",
-      "id": "strategy"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/strategy/research-a-21.jpg",
+        "caption": "Celent · TCS BaNCS 战略定位",
+        "url": "https://www.linkedin.com/posts/tcs-bancs_tcsbancs-celent-digitalbanking-activity-7424746095320186880-Z6eR"
+      },
+      {
+        "src": "assets/charts/strategy/research-b-34.jpg",
+        "caption": "世界经济论坛 · 技术趋势的多指标定位",
+        "url": "https://www.weforum.org/stories/2022/07/top-10-trends-in-tech/"
+      }
+    ],
+    "cover": "assets/charts/strategy/reference-cover.webp"
   },
   {
     "key": "capability",
@@ -706,29 +952,48 @@
       "url": "https://cdn.ymaws.com/www.businessarchitectureguild.org/resource/resmgr/public_resources/baguild_government_ref_model.pdf"
     },
     "preview": {
-      "type": "plate",
-      "id": "capability"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/capability/research-a-22.png",
+        "caption": "ArchGuard · 产品、业务与技术能力映射",
+        "url": "https://book.archguard.org/process/capability-mapping.html"
+      }
+    ],
+    "cover": "assets/charts/capability/reference-cover.webp"
   },
   {
     "key": "radar",
     "name": "技术雷达",
     "layer": "deep",
     "group": "distribution",
-    "goal": "同一技术领域中，哪些方向已经可以采用？",
-    "fit": "扇区表示技术类别，环带表示采用阶段，点的位置用于读所属环带。",
-    "data": "技术、类别、评估阶段。",
+    "goal": "哪些 AI 技术已可商用，哪些仍在工程验证或科研阶段？",
+    "fit": "先按应用扇区找方向，再沿半径区分商业、工程和科研三个阶段。标志旁的注释给出具体机构和技术。",
+    "data": "应用方向、技术或机构、所处阶段，以及支持判断的案例。",
     "aliases": [
       "Technology Radar"
     ],
     "source": {
-      "label": "Thoughtworks 雷达原作",
-      "url": "https://www.thoughtworks.com/radar"
+      "label": "查看发布方原文",
+      "url": "https://www.co-lab.solutions/post/ai-technology-radar-what-s-here-what-s-coming-and-what-s-next"
     },
     "preview": {
-      "type": "plate",
-      "id": "radar"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/radar/research-a-23.png",
+        "caption": "Co-Lab · AI Technology Radar",
+        "url": "https://www.co-lab.solutions/post/ai-technology-radar-what-s-here-what-s-coming-and-what-s-next"
+      },
+      {
+        "src": "assets/charts/radar/research-b-39.png",
+        "caption": "Gartner · Impact Radar",
+        "url": "https://medium.com/enterprise-rag/understanding-the-knowledge-graph-rag-opportunity-694b61261a9c"
+      }
+    ],
+    "cover": "assets/charts/radar/reference-cover.webp"
   },
   {
     "key": "temporal-network",
@@ -747,8 +1012,15 @@
       "url": "https://observablehq.com/@d3/temporal-force-directed-graph"
     },
     "preview": {
-      "type": "plate",
-      "id": "temporal-network"
-    }
+      "type": "gallery"
+    },
+    "figures": [
+      {
+        "src": "assets/charts/temporal-network/research-b-31.jpg",
+        "caption": "网络随时间演化 · 分时段探索界面",
+        "url": "https://www.slideserve.com/zonta/visualizing-temporal-evolution-of-networks"
+      }
+    ],
+    "cover": "assets/charts/temporal-network/reference-cover.webp"
   }
 ]

@@ -25,7 +25,8 @@ export const records = {
   ui: object({key, name:text, author:text, image:asset, note:text, url, license}, ['key','name','author','image','note','url']),
   motion: object({key, name:text, note:text, aliases, url, sourceLabel:text, preview:media, credit:text, license}, ['key','name','note','aliases','url','sourceLabel','preview','credit']),
   charts: object({key, name:text, layer:{enum:['macro','relation','deep']}, group:key, goal:text, fit:text, data:text, aliases, source, codeUrl:url,
-    preview:{oneOf:[object({type:{enum:['plate']},id:key}),object({type:{enum:['renderer']},id:{enum:['edge-bundle','zoom-sunburst','sankey','upset','cohort','bump','ridgeline','survey-balance','linked-timeline','before-after-movement']}}),media]},
+    cover:asset, figures:list(object({src:asset,caption:text,url}),1),
+    preview:{oneOf:[object({type:{enum:['gallery']}}),object({type:{enum:['plate']},id:key}),object({type:{enum:['renderer']},id:{enum:['edge-bundle','zoom-sunburst','sankey','upset','cohort','bump','ridgeline','survey-balance','linked-timeline','before-after-movement']}}),media]},
     catalogId:{type:'integer',minimum:0}}, ['key','name','group','goal','fit','data','aliases','source','preview']),
   references: object({key,name:text,url,note:text,tags:list(text,1),example:source,chart:key}, ['key','name','url','note','tags']),
   cases: object({key,name:text,visibility:{enum:['public','private']},type:text,note:text,takeaway:text,url,linkLabel:text,
@@ -92,6 +93,8 @@ function assetFields(module, row) {
     if (row.preview.src) fields.push([row.preview, 'src']);
     if (row.preview.poster) fields.push([row.preview, 'poster']);
   }
+  if (module === 'charts' && row.cover) fields.push([row, 'cover']);
+  if (module === 'charts') for (const figure of row.figures || []) fields.push([figure, 'src']);
   if (row.license?.file) fields.push([row.license, 'file']);
   return fields;
 }
@@ -241,6 +244,10 @@ export async function checkRows(module, rows, audience = 'public', boundary, res
     if (['plate','renderer'].includes(item.preview?.type) && item.preview.id !== item.key) throw new Error(item.key + ' · 本地交互图使用相同的 renderer ID 和 key');
     if (item.preview?.src && !mediaExtensions[item.preview.type].test(item.preview.src)) throw new Error(item.key + ' · 预览扩展名和类型不符');
     if (item.preview?.poster && !mediaExtensions.image.test(item.preview.poster)) throw new Error(item.key + ' · 海报格式无效');
+    if (module === 'charts') {
+      if (item.preview.type === 'gallery' && !item.figures?.length) throw new Error(item.key + ' · 缺少图表原图');
+      if (item.figures?.some(figure => !mediaExtensions.image.test(figure.src))) throw new Error(item.key + ' · 原图格式无效');
+    }
     if (module === 'ui' && !mediaExtensions.image.test(item.image)) throw new Error(item.key + ' · UI 预览格式无效');
     for (const name of assetsFor(module,item)) {
       const prefix = audience === 'private' ? 'assets/private-cases/' : 'assets/' + module + '/';
