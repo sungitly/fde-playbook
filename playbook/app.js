@@ -2,7 +2,7 @@ const app=document.querySelector('#app'),all=catalog.flatMap((cat,c)=>cat.entrie
 const esc=s=>String(s).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
 function entry(r){return '<article class="entry"><div class="meta">'+catalog[r.c].name+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.desc)+'</p><div class="sources">'+r.sources.map(s=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.label)+'</a>').join('')+'</div></article>'}
 function searchPage(params) {
-  const categories = ['全部','分类','框架方案','UI 样例','交互动效','图表样例','项目案例'];
+  const categories = ['全部','分类','框架方案','UI 样例','交互动效','图表样例','项目案例','视觉参考'];
   let category = categories.includes(params.get('type')) ? params.get('type') : '全部';
   app.innerHTML = `<div class="work-page work-search-page">
     ${workHeading('搜索', '按名称、场景或交互效果查找。')}

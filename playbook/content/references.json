@@ -1,0 +1,67 @@
+[
+  {
+    "key": "data-to-viz",
+    "name": "From Data to Viz",
+    "url": "https://www.data-to-viz.com/#explore",
+    "note": "从数据结构出发，用决策树缩小选图范围，再读真实数据例子、代码和误读风险。比如山脊图比较多组分布时能保留多峰，但曲线形状会受带宽和样本量影响。",
+    "tags": [
+      "选图指南",
+      "图表范例",
+      "实现参考"
+    ],
+    "chart": "ridgeline",
+    "example": {
+      "label": "看山脊图原例",
+      "url": "https://www.data-to-viz.com/graph/ridgeline.html"
+    }
+  },
+  {
+    "key": "flourish",
+    "name": "Flourish",
+    "url": "https://flourish.studio/",
+    "note": "它的模板库适合对照一张图从数据列到交互再到嵌入的过程。做反馈汇报时，可以参考它怎么用有序选项保留意见分布，再按题目和群体逐步讲解。",
+    "tags": [
+      "图表范例",
+      "数据叙事",
+      "交互设计"
+    ],
+    "chart": "survey-balance",
+    "example": {
+      "label": "看问卷图示例",
+      "url": "https://flourish.studio/blog/visualizing-survey-data/"
+    }
+  },
+  {
+    "key": "cambridge-intelligence",
+    "name": "Cambridge Intelligence",
+    "url": "https://developers.cambridge-intelligence.com/",
+    "note": "重点看网络、时间轴与地图如何共享同一个选中对象。关系图告诉你涉及谁，时间轴用来查先后，地图用来定位。案例是商业 SDK 的演示，可借用的是视图联动方式。",
+    "tags": [
+      "关系网络",
+      "时间与地理",
+      "交互设计",
+      "实现参考"
+    ],
+    "chart": "linked-timeline",
+    "example": {
+      "label": "看多视图联动案例",
+      "url": "https://developers.cambridge-intelligence.com/showcases/data-fusion-investigations"
+    }
+  },
+  {
+    "key": "information-is-beautiful-awards",
+    "name": "Information is Beautiful Awards",
+    "url": "https://www.informationisbeautifulawards.com/showcase?acategory=data-visualization&type=awards",
+    "note": "适合找独立作者在结构、图例和阅读顺序上的做法。Tadpole 把两次测量接成带方向的箭头，读者可以直接比较变化方向和距离。",
+    "tags": [
+      "获奖作品",
+      "数据叙事",
+      "图表范例"
+    ],
+    "chart": "before-after-movement",
+    "example": {
+      "label": "看 Tadpole 原作",
+      "url": "https://www.informationisbeautifulawards.com/showcase/225-tadpole"
+    }
+  }
+]

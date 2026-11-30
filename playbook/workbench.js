@@ -36,6 +36,7 @@ const projectTasks = [
   ['ui', '找界面参考', '从成品界面里借布局和层次'],
   ['motion', '找交互做法', '试切换、重排和吸附反馈'],
   ['cases', '看完整案例', '按工作流查看截图与可借用的做法'],
+  ['references', '找视觉灵感', '按标签浏览图表、叙事与交互资源站'],
   ['paths', '项目路线', '从已有的项目参考开始']
 ];
 
@@ -185,15 +186,27 @@ function bindMotionDemo(root) {
   });
 }
 
+function sampleGallery(items) {
+  return `<div class="sample-index">${items.map(({name, note, image, href, meta}) => `<a class="sample-index-card" href="${esc(href)}">
+    ${image ? `<img src="${esc(image)}" alt="" loading="lazy">` : ''}
+    <div><h2>${esc(name)}</h2><p>${esc(note)}</p><small>${esc(meta || '查看样例')}</small></div>${workIcon('arrow')}
+  </a>`).join('')}</div>`;
+}
+
 function motionPage(id) {
-  const active = motionSamples.find(item => item.key === id) || motionSamples[0];
+  const active = motionSamples.find(item => item.key === id);
+  if (!active) {
+    const gallery = motionSamples.map(item => ({...item, image:item.preview.poster, href:'#motion/' + item.key, meta:'试交互与看录屏'}));
+    app.innerHTML = `<div class="work-page">${workHeading('交互动效', '挑一种交互，打开后试一遍并查看原始录屏。')}${sampleGallery(gallery)}${workFooter()}</div>`;
+    return;
+  }
   const demo = active && motionDemo(active.key);
   app.innerHTML = `<div class="work-page motion-page">
-    ${workHeading('交互动效', '先做一次操作，看变化发生在哪里，再看原始录屏和实现。')}
-    ${active ? `${sampleTabs(motionSamples, active, 'motion')}
+    ${workHeading(active.name, active.note, {key:'motion', title:'交互动效'})}
+    ${active ? `
       <div class="work-detail reference-reading">
         <div>${demo || motionMedia(active)}${demo ? '<p class="reference-caption">可操作的原型示例</p>' : ''}</div>
-        <aside><h2>${esc(active.name)}</h2><p>${esc(active.note)}</p>
+        <aside><h2>原作与实现</h2>
           ${demo ? motionMedia(active) : ''}<p class="reference-caption">${esc(active.credit)}</p>
           ${workLink(active.sourceLabel, active.url)}</aside>
       </div>` : ''}${workFooter()}</div>`;
@@ -219,14 +232,18 @@ function sampleTabs(samples, active, route) {
 }
 
 function uiPage(id) {
-  const sample = uiSamples.find(item => item.key === id) || uiSamples[0];
-  app.innerHTML = `<div class="work-page">${workHeading('UI 样例', '先看完整界面，再找可以借用的层次、密度和操作位置。')}
-    ${sample ? `${sampleTabs(uiSamples, sample, 'ui')}
+  const sample = uiSamples.find(item => item.key === id);
+  if (!sample) {
+    const gallery = uiSamples.map(item => ({...item, href:'#ui/' + item.key, meta:item.author}));
+    app.innerHTML = `<div class="work-page">${workHeading('UI 样例', '先比较界面，再打开大图看信息层次与操作位置。')}${sampleGallery(gallery)}${workFooter()}</div>`;
+    return;
+  }
+  app.innerHTML = `<div class="work-page">${workHeading(sample.name, sample.note, {key:'ui', title:'UI 样例'})}
     <div class="work-detail reference-reading">
       <figure><a href="${esc(sample.image)}" target="_blank" rel="noopener"><img src="${esc(sample.image)}" alt="${esc(sample.name)} 原作截图"></a>
       <figcaption>${esc(sample.author)} · 点截图看原尺寸</figcaption></figure>
-      <aside><h2>${esc(sample.name)}</h2><p>${esc(sample.note)}</p>${workLink('打开原作', sample.url)}</aside>
-    </div>` : ''}${workFooter()}</div>`;
+      <aside><h2>参考来源</h2><p>${esc(sample.author)}</p>${workLink('打开原作', sample.url)}</aside>
+    </div>${workFooter()}</div>`;
 }
 
 function caseScreenshots(item) {
@@ -304,8 +321,7 @@ function casesPage(params) {
   const directCase = featuredCases.find(item => item.key === params.get('case'));
   const team = hasPrivate && (directCase?.visibility === 'private' || (!directCase && ['private', 'team'].includes(requested)));
   const visibility = team ? 'private' : 'public';
-  const cases = featuredCases.filter(item => item.visibility === visibility);
-  const active = directCase || cases[0];
+  const active = directCase;
   const shots = active ? caseScreenshots(active) : [];
   const requestedShot = Number(params.get('shot'));
   const shot = directCase && Number.isInteger(requestedShot) && requestedShot >= 1 && requestedShot <= shots.length ? requestedShot : 1;
@@ -314,15 +330,20 @@ function casesPage(params) {
       : '#cases?type=' + visibility;
     if (location.hash !== canonical) history.replaceState(null, '', canonical);
   }
-  const publicCases = featuredCases.filter(item => item.visibility === 'public');
+  const section = {key:'cases', title:'项目案例'};
+  if (!active) {
+    const groups = hasPrivate && !['public','external','private','team'].includes(requested) ? ['public','private'] : [visibility];
+    app.innerHTML = `<div class="work-page">${workHeading('项目案例', '比较不同项目的工作流，打开截图看每一步的具体做法。')}
+      ${groups.map(type => `<section class="sample-index-group"><h2>${type === 'private' ? '团队案例' : '公开案例'}</h2>
+        ${sampleGallery(featuredCases.filter(item => item.visibility === type).map(item => ({
+          ...item, image:caseScreenshots(item)[0]?.src, href:caseUrl(item),
+          meta:caseScreenshots(item).length + ' 张截图'
+        })))}</section>`).join('')}${workFooter()}</div>`;
+    return;
+  }
   app.innerHTML = `<div class="work-page case-detail reference-case-page">
-    ${workHeading('项目案例', '按工作流看产品截图，读每一步里值得借用的做法。')}
-    <nav class="work-filters" aria-label="切换案例">
-      ${publicCases.map(item => `<a href="${esc(caseUrl(item))}"${item === active ? ' aria-current="true"' : ''}>${esc(item.name)}</a>`).join('')}
-      ${hasPrivate ? `<a href="#cases?type=private"${team ? ' aria-current="true"' : ''}>团队案例</a>` : ''}
-    </nav>
-    ${team ? `<nav class="work-filters team-cases" aria-label="团队案例">${cases.map(item => `<a href="${esc(caseUrl(item))}"${item === active ? ' aria-current="true"' : ''}>${esc(item.name)}</a>`).join('')}</nav>` : ''}
-    ${active ? `<header class="reference-case-head"><div><h2>${esc(active.name)}</h2><p>${esc(active.note)}</p></div>
+    ${workHeading(active.name, active.note, section)}
+    ${active ? `<header class="reference-case-head">
       ${workLink(active.linkLabel || '打开项目', active.url)}</header>
     <div class="work-detail reference-reading"><div class="reference-case-visual"></div>
       <aside><h2>可以借用的做法</h2><p>${esc(active.takeaway)}</p>
@@ -397,7 +418,8 @@ const chartFamilies = [
   ['all', '全部'],
   ['connections', '关系与流向'],
   ['composition', '构成与重叠'],
-  ['trends', '趋势与竞争']
+  ['trends', '趋势与竞争'],
+  ['distributions', '分布']
 ];
 const chartIndex = {
   'edge-bundle': ['connections', '带方向的引用关系'],
@@ -405,7 +427,11 @@ const chartIndex = {
   sankey: ['connections', '起点、终点、流量'],
   upset: ['composition', '专利族与标签'],
   cohort: ['trends', '首次公开、首次外部引用、截数日'],
-  bump: ['trends', '固定对照组、年度专利族数']
+  bump: ['trends', '固定对照组、年度专利族数'],
+  ridgeline: ['distributions', '分组、原始观测值'],
+  'survey-balance': ['composition', '题目、选项人数、有效回答数'],
+  'linked-timeline': ['connections', '参与方、事件类型、时间'],
+  'before-after-movement': ['trends', '同一对象的两期、两项指标']
 };
 
 function chartsPage(id, params) {
@@ -457,6 +483,22 @@ function chartsPage(id, params) {
     </section>${workFooter()}</div>`;
 }
 
+function visualReferencesPage(_id, params) {
+  const tags = [...new Set(visualReferences.flatMap(reference => reference.tags))];
+  const tag = tags.includes(params.get('tag')) ? params.get('tag') : '';
+  const matching = visualReferences.filter(reference => !tag || reference.tags.includes(tag));
+  const tagLink = value => '#references' + (value ? '?' + new URLSearchParams({tag:value}) : '');
+  app.innerHTML = `<div class="work-page">${workHeading('视觉参考', '从选图、数据叙事到关系网络，按标签找到值得细看的站点。')}
+    <nav class="work-filters" aria-label="按标签筛选">${['', ...tags].map(value =>
+      `<a href="${esc(tagLink(value))}"${value === tag ? ' aria-current="true"' : ''}>${esc(value || '全部')}</a>`).join('')}</nav>
+    <div class="sample-index">${matching.map(reference => `<article class="reference-site">
+      <h2>${esc(reference.name)}</h2><p>${esc(reference.note)}</p>
+      <div class="reference-tags" aria-label="标签">${reference.tags.map(value => `<a href="${esc(tagLink(value))}">${esc(value)}</a>`).join('')}</div>
+      ${workLink('打开网站', reference.url)}
+      ${reference.example ? workLink(reference.example.label, reference.example.url) : ''}
+      ${chartSamples.some(chart => chart.key === reference.chart) ? workLink('试用 Playbook 样例', '#charts/' + reference.chart) : ''}</article>`).join('')}</div>${workFooter()}</div>`;
+}
+
 function searchSuggestions(query) {
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const includes = value => words.every(word => value.toLowerCase().includes(word));
@@ -480,6 +522,7 @@ function searchSuggestions(query) {
     item => ['交互动效', '动画', item.name, item.note, ...item.aliases]);
   add(chartSamples, '图表样例', item => '#charts/' + item.key, item => [item.name, item.goal, item.fit, ...item.aliases]);
   add(basicChartSamples, '图表样例', item => '#charts/' + item.key, item => [item.name, item.goal, ...item.fields]);
+  add(visualReferences, '视觉参考', () => '#references', item => [item.name,item.note,...item.tags]);
   add(featuredCases, '项目案例', item => '#cases?type=' + item.visibility + '&case=' + item.key,
     item => [item.name, item.note, item.takeaway, ...(item.aliases || [])]);
   return matches;
@@ -492,5 +535,6 @@ const workPages = {
   motion: motionPage,
   charts: chartsPage,
   cases: (_id, params) => casesPage(params),
+  references: visualReferencesPage,
   paths: projectRoutesPage
 };

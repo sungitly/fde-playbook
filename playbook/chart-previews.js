@@ -346,7 +346,148 @@ const { renderChartPreview, bindChartPreview } = (() => {
     return {drawing,legend:swatches(firms,selected),readout:'按最早优先权年统计家族数，在三家申请人内排名。点节点可聚焦申请人。',rows};
   }
 
+  const durationSamples = {
+    '机械组': [18,22,25,25,27,29,31,33,34,38,42,52],
+    '材料组': [12,15,17,19,20,25,40,42,44,46,48,50],
+    '电气组': [15,17,18,19,19,20,21,22,23,25,27,31]
+  };
+  function ridgelineView(selection) {
+    const names = Object.keys(durationSamples);
+    const x = value => 103 + value * 5.7;
+    const grid = [0,10,20,30,40,50,60].map(value =>
+      `<path d="M${x(value)} 30V243" stroke="#d5d8ce"/>${textAt(x(value),258,value,11)}`
+    ).join('');
+    const ridges = names.map((name,index) => {
+      const base = 87 + index * 75;
+      const samples = durationSamples[name];
+      const heights = Array.from({length:61}, (_, day) => samples.reduce((value, sample) =>
+        value + Math.exp(-.5 * ((day - sample) / 3.5) ** 2), 0) * 116 / samples.length);
+      const trace = heights.map((height, day) => `L${x(day)} ${base-height}`).join(' ');
+      const opacity = selection && selection !== name ? .26 : 1;
+      return `<g data-pv-choice="${name}" opacity="${opacity}">
+        <path d="M${x(0)} ${base} ${trace} L${x(60)} ${base}Z" fill="#9abdaf" stroke="#32715f" stroke-width="1.5"/>
+        <path d="M${x(0)} ${base}H${x(60)}" stroke="#54796a"/>
+        ${samples.map(day => `<path d="M${x(day)} ${base+3}v5" stroke="#416b5c"/>`).join('')}
+        ${textAt(54,base-5,name,13)}
+      </g>`;
+    }).join('');
+    const rows = names.filter(name => !selection || name === selection)
+      .flatMap(name => durationSamples[name].map(day => [name,day]));
+    return {drawing:grid+ridges+textAt(274,279,'处理时长（天）',11),
+      legend:'基线短线表示样本 · 各组使用同一平滑带宽', rows,
+      readout:selection ? `${selection} · ${rows.length} 个样本` : '材料组有两峰，电气组更集中。密度反映分布形状，样本数见表格。'};
+  }
+
+  const survey = [
+    ['仪表盘布局',8,12,16,38,26],
+    ['智能摘要',13,15,18,33,21],
+    ['批量导出',4,9,12,38,37],
+    ['提醒频率',23,20,20,23,14]
+  ];
+  function likertView(selection) {
+    const labels = ['强烈反对','反对','中立','同意','强烈同意'];
+    const palette = ['#934d3b','#bf887b','#9ca5a4','#6ea398','#386f65'];
+    const center = 284, step = 2.14;
+    const rows = survey.filter(([name]) => !selection || selection === name);
+    const grid = [-75,-50,-25,0,25,50,75].map(value => {
+      const x = center + value * step;
+      return `<path d="M${x} 27V244" stroke="${value === 0 ? '#53605a' : '#d9d9cf'}"/>${textAt(x,261,Math.abs(value)+'%',10)}`;
+    }).join('');
+    const bars = survey.map(([name,...values], index) => {
+      let x = center - (values[0] + values[1] + values[2] / 2) * step;
+      const y = 45 + index * 53;
+      const marks = values.map((value, i) => {
+        const width = value * step;
+        const mark = `<rect x="${x}" y="${y}" width="${width}" height="24" rx="1" fill="${palette[i]}">
+          <title>${name} · ${labels[i]} ${value}%</title></rect>`;
+        x += width;
+        return mark;
+      }).join('');
+      return `<g data-pv-choice="${name}" opacity="${!selection || selection === name ? 1 : .25}">${textAt(58,y+12,name,12)}${marks}</g>`;
+    }).join('');
+    const chosen = rows[0];
+    return {drawing:grid+bars, legend:swatches(labels,'',palette), rows,
+      readout:selection ? `${selection} · 反对 ${chosen[1]+chosen[2]}%，中立 ${chosen[3]}%，同意 ${chosen[4]+chosen[5]}%`
+        : '中立居中，反对向左，同意向右。每题假设 100 份有效回答。'};
+  }
+
+  const eventMonths = ['一月','二月','三月','四月','五月','六月'];
+  const relatedEvents = [
+    ['东辰实验室','联合申请',0],['渝科大学','联合申请',1],['东辰实验室','联合申请',2],
+    ['北海研究所','技术转让',2],['渝科大学','联合申请',3],
+    ['东辰实验室','技术转让',4],['北海研究所','联合申请',5],['渝科大学','技术转让',5]
+  ];
+  function linkedTimelineView(selection) {
+    const people = [...new Set(relatedEvents.map(([name]) => name))];
+    const types = ['联合申请','技术转让'];
+    const palette = ['#34539a','#ab614b'];
+    const visible = ([name]) => !selection || name === selection;
+    const network = people.map((name,index) => {
+      const y = 43 + index * 38;
+      const count = relatedEvents.filter(row => row[0] === name).length;
+      return `<g data-pv-choice="${name}" opacity="${visible([name]) ? 1 : .24}">
+        <path d="M130 82 C198 82 245 ${y} 318 ${y}" fill="none" stroke="#628072" stroke-width="${count+1}"/>
+        <circle cx="318" cy="${y}" r="6" fill="#416d5b"/>${textAt(384,y,name,12)}
+      </g>`;
+    }).join('');
+    const timeline = eventMonths.map((month,index) => textAt(153 + index*50,272,month,10)).join('');
+    const rows = relatedEvents.filter(visible).map(([name,type,index]) => [eventMonths[index],name,type]);
+    const dates = people.map((name,index) => {
+      const y = 166 + index*40;
+      const marks = relatedEvents.filter(row => row[0] === name).map(([,type,month]) => {
+        const x = 153 + month*50, color = palette[types.indexOf(type)];
+        return type === '联合申请' ? `<circle cx="${x}" cy="${y}" r="6" fill="${color}"><title>${type} · ${eventMonths[month]}</title></circle>`
+          : `<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="${color}"><title>${type} · ${eventMonths[month]}</title></rect>`;
+      }).join('');
+      return `<g data-pv-choice="${name}" opacity="${visible([name]) ? 1 : .24}">
+        <path d="M136 ${y}H417" stroke="#c6cdc3"/>${textAt(74,y,name,11)}${marks}</g>`;
+    }).join('');
+    return {drawing:network+'<circle cx="126" cy="82" r="8" fill="#416d5b"/>'+textAt(62,82,'中心机构',12)+dates+timeline,
+      legend:swatches(types,'',palette), rows,
+      readout:selection ? `${selection} · ${rows.length} 个事件。上下两区同步突出。` : '选择一个合作方，上方看关系，下方定位事件发生的月份。'};
+  }
+
+  const moves = [
+    ['检索服务',490,72,270,89],
+    ['资料管线',420,69,350,76],
+    ['核稿任务',220,80,310,83],
+    ['看板加载',380,80,140,78]
+  ];
+  function displacementView(selection) {
+    const x = value => 77 + value / 600 * 350;
+    const y = value => 246 - (value-60) / 40 * 203;
+    const rows = moves.filter(([name]) => !selection || name === selection);
+    const grid = [60,70,80,90,100].map(value =>
+      `<path d="M77 ${y(value)}H428" stroke="#d5d8ce"/>${textAt(58,y(value),value+'%',10)}`
+    ).join('') + [0,150,300,450,600].map(value =>
+      `${textAt(x(value),261,value,10)}`
+    ).join('');
+    const marks = moves.map(([name,d0,q0,d1,q1]) => {
+      const endX=x(d1), endY=y(q1), startX=x(d0), startY=y(q0);
+      const angle = Math.atan2(endY-startY,endX-startX)*180/Math.PI;
+      return `<g data-pv-choice="${name}" opacity="${!selection || selection === name ? 1 : .22}">
+        <path d="M${startX} ${startY}L${endX} ${endY}" fill="none" stroke="#416c66" stroke-width="2.2"/>
+        <circle cx="${startX}" cy="${startY}" r="4" fill="#f3f0e9" stroke="#416c66" stroke-width="2"/>
+        <path d="M0 0L-9 -4.5V4.5Z" transform="translate(${endX} ${endY}) rotate(${angle})" fill="#416c66"/>
+        ${textAt(endX,endY-10,name,11)}
+        <title>${name}：${d0} → ${d1} 毫秒，${q0}% → ${q1}%</title>
+      </g>`;
+    }).join('');
+    const axes = textAt(57,21,'成功率',11)+textAt(252,282,'耗时（毫秒，越低越好）',11);
+    return {drawing:grid+marks+axes, legend:'空心点为调整前 · 箭头为调整后', rows,
+      readout:selection ? `${rows[0][0]} · 耗时 ${rows[0][1]} → ${rows[0][3]} ms，成功率 ${rows[0][2]}% → ${rows[0][4]}%`
+        : '左上表示耗时下降且成功率提高。看板加载更快，但成功率略降。'};
+  }
+
   const specs = {
+    ridgeline: {label:'分组处理时长分布',filter:'查看组别',columns:['组别','时长（天）'],
+      groups:[['组别',Object.keys(durationSamples)]],draw:ridgelineView},
+    'survey-balance': {label:'意见分布',filter:'查看题目',columns:['题目','强烈反对 %','反对 %','中立 %','同意 %','强烈同意 %'],
+      groups:[['题目',unique(survey,0)]],draw:likertView},
+    'linked-timeline': {label:'机构关系与事件时间轴',filter:'聚焦合作方',columns:['月份','合作方','事件'],
+      groups:[['合作方',unique(relatedEvents,0)]],draw:linkedTimelineView},
+    'before-after-movement': {label:'两个指标的前后变化',filter:'聚焦流程',columns:['流程','前耗时（ms）','前成功率（%）','后耗时（ms）','后成功率（%）'],
+      groups:[['流程',unique(moves,0)]],draw:displacementView},
     upset: {label:'技术标签交集',filter:'包含标签',columns:['精确组合','专利族数'],groups:[['技术标签',topics]],draw:intersectionView},
     cohort: {label:'同龄专利族获引率',filter:'首次公开年',columns:['首次公开年','观察年数','累计获引率'],groups:[['公开队列',cohortYears]],draw:cohortView},
     bump: {label:'申请人位次变化',filter:'关注申请人',columns:['申请人','最早优先权年','专利族数','名次'],groups:[['申请人',firms]],draw:rankView},

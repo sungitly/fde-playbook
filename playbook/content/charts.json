@@ -142,5 +142,97 @@
       "type": "renderer",
       "id": "bump"
     }
+  },
+  {
+    "key": "ridgeline",
+    "name": "分组山脊图",
+    "group": "distribution",
+    "goal": "哪一组处理时间更分散，或出现两个高峰？",
+    "fit": "适合并排对照多个组的分布形状。示例中材料组出现两个高峰，值得回查是否存在两套处理流程。小样本要保留原始观测，密度峰不等于样本数。",
+    "data": "每条观测需有分组和值。各组需统一单位、横轴和密度带宽，并保留样本量。",
+    "aliases": [
+      "山脊图",
+      "密度",
+      "分布",
+      "ridgeline"
+    ],
+    "source": {
+      "label": "From Data to Viz 原例",
+      "url": "https://www.data-to-viz.com/graph/ridgeline.html"
+    },
+    "preview": {
+      "type": "renderer",
+      "id": "ridgeline"
+    }
+  },
+  {
+    "key": "survey-balance",
+    "name": "发散式问卷堆叠图",
+    "group": "composition",
+    "goal": "哪些功能的意见最两极化？",
+    "fit": "用同一中线对齐同意、反对和中立的人数比例。示例里提醒频率的正反意见都占明显份额。只看平均分会把这种分化压成中间值。",
+    "data": "每道题需有同一组有序选项、各选项人数和有效回答数。示例把中立段对半放在中线两侧。",
+    "aliases": [
+      "问卷",
+      "Likert",
+      "意见分布",
+      "发散",
+      "调查"
+    ],
+    "source": {
+      "label": "Flourish 选图指南",
+      "url": "https://flourish.studio/blog/choosing-the-right-visualisation/"
+    },
+    "preview": {
+      "type": "renderer",
+      "id": "survey-balance"
+    }
+  },
+  {
+    "key": "linked-timeline",
+    "name": "关系网络与事件时间轴",
+    "group": "relation",
+    "goal": "和这个机构有关的事件，分别在何时发生？",
+    "fit": "Cambridge 的原例同时联动网络、时间轴与地图。Playbook 用模拟合作数据展示两视图联动，点合作方后可同时看到它的关系和申请、转让月份。",
+    "data": "需要主体和关联方的稳定 ID，以及事件时间、类型和参与方。要加入地图时，再准备可解释的地点字段。",
+    "aliases": [
+      "网络图",
+      "联动",
+      "时间轴",
+      "关系",
+      "机构",
+      "专利合作"
+    ],
+    "source": {
+      "label": "Cambridge Intelligence 联动案例",
+      "url": "https://developers.cambridge-intelligence.com/showcases/data-fusion-investigations"
+    },
+    "preview": {
+      "type": "renderer",
+      "id": "linked-timeline"
+    }
+  },
+  {
+    "key": "before-after-movement",
+    "name": "二维前后变化箭头图",
+    "group": "trend",
+    "goal": "改完以后，速度与成功率是否一起变好？",
+    "fit": "借用获奖展区收录的 Tadpole 表达方式，把两次测量画成从空心点出发的箭头。示例中看板加载更快但成功率下降，适合识别只改善一个指标的方案。",
+    "data": "需要为同一对象配对记录两个时期的两个数值指标。坐标轴统一量纲、范围和改善方向。",
+    "aliases": [
+      "位移",
+      "Tadpole",
+      "双指标",
+      "前后对比",
+      "性能"
+    ],
+    "source": {
+      "label": "Tadpole · Information is Beautiful Awards",
+      "url": "https://www.informationisbeautifulawards.com/showcase/225-tadpole"
+    },
+    "preview": {
+      "type": "renderer",
+      "id": "before-after-movement"
+    }
   }
 ]

@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 export const root = fileURLToPath(new URL('..', import.meta.url)).replace(/\/$/, '');
-export const modules = ['frameworks', 'ui', 'motion', 'charts', 'cases', 'routes'];
+export const modules = ['frameworks', 'ui', 'motion', 'charts', 'cases', 'references', 'routes'];
 const text = { type: 'string', minLength: 1 };
 const url = { ...text, pattern: '^https://' };
 const key = { ...text, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' };
@@ -25,8 +25,9 @@ export const records = {
   ui: object({key, name:text, author:text, image:asset, note:text, url, license}, ['key','name','author','image','note','url']),
   motion: object({key, name:text, note:text, aliases, url, sourceLabel:text, preview:media, credit:text, license}, ['key','name','note','aliases','url','sourceLabel','preview','credit']),
   charts: object({key, name:text, group:key, goal:text, fit:text, data:text, aliases, source, codeUrl:url,
-    preview:{oneOf:[object({type:{enum:['renderer']},id:{enum:['edge-bundle','zoom-sunburst','sankey','upset','cohort','bump']}}),media]},
+    preview:{oneOf:[object({type:{enum:['renderer']},id:{enum:['edge-bundle','zoom-sunburst','sankey','upset','cohort','bump','ridgeline','survey-balance','linked-timeline','before-after-movement']}}),media]},
     catalogId:{type:'integer',minimum:0}}, ['key','name','group','goal','fit','data','aliases','source','preview']),
+  references: object({key,name:text,url,note:text,tags:list(text,1),example:source,chart:key}, ['key','name','url','note','tags']),
   cases: object({key,name:text,visibility:{enum:['public','private']},type:text,note:text,takeaway:text,url,linkLabel:text,
     aliases,links,screenshots:list(screen),license}, ['key','name','visibility','note','takeaway','url','linkLabel','screenshots'])
 };

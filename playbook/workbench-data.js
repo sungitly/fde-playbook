@@ -7,6 +7,7 @@ const sections = [
 ];
 
 const { frameworks: starterScenarios, ui: uiSamples, motion: motionSamples, charts: chartSamples } = playbookContent;
+const visualReferences = playbookContent.references || [];
 const featuredCases = [...(globalThis.playbookPrivateCases || []), ...playbookContent.cases];
 
 // Older detail links are still usable from bookmarks.
