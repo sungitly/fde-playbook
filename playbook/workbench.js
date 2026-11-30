@@ -465,7 +465,8 @@ function chartsPage(id, params) {
   }
   const filtered = chartSamples.filter(item => item.group === params.get('goal'));
   const samples = filtered.length ? filtered : chartSamples;
-  app.innerHTML = `<div class="work-page">${workHeading(section.title, section.desc)}
+  const showStory = !filtered.length && chartSamples.some(item => item.key === 'bump');
+  app.innerHTML = `<div class="work-page">${showStory ? '<header class="chart-library-head"><h1>图表库</h1><a href="#chart-index">浏览全部图表 ↓</a></header><section class="rank-story"></section><h2 id="chart-index" tabindex="-1">按分析问题选图</h2>' : workHeading(section.title, section.desc)}
     ${filtered.length ? '<a class="work-back" href="#charts">查看全部图表</a>' : ''}
     <div class="work-gallery work-chart-gallery">${samples.map(item => {
       const detailUrl = '#charts/' + item.key;
@@ -477,6 +478,14 @@ function chartsPage(id, params) {
           <div class="work-actions">${workLink(item.preview.type === 'renderer' || item.preview.type === 'html' ? '试交互' : '看样例', detailUrl, 'work-primary')}${workLink(item.source.label, item.source.url)}</div>
         </div></article>`;
     }).join('')}</div></div>`;
+  if (showStory) {
+    mountRankStory(app.querySelector('.rank-story'));
+    app.querySelector('.chart-library-head a').onclick = event => {
+      event.preventDefault();
+      app.querySelector('#chart-index').focus();
+      app.querySelector('#chart-index').scrollIntoView();
+    };
+  }
 }
 
 function searchSuggestions(query) {

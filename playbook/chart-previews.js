@@ -1,5 +1,5 @@
 // The gallery and its interactive detail pages share these illustrative datasets.
-const { renderChartPreview, bindChartPreview } = (() => {
+const { renderChartPreview, bindChartPreview, mountRankStory } = (() => {
   const colors = ['#3d529c', '#b15438', '#309478'];
   const flowInks = ['#344c72', '#667e9b', '#9caebf'];
   const sectors = [
@@ -245,6 +245,54 @@ const { renderChartPreview, bindChartPreview } = (() => {
     return {drawing,legend:swatches(firms,selected),readout:'按最早优先权年统计家族数，在三家申请人内排名。点节点可聚焦申请人。',rows};
   }
 
+  function mountRankStory(root) {
+    let year = 3;
+    let measure = 'rank';
+    const inks = ['#b0a292', '#adf0c7', '#899fe3'];
+    const order = index => firms.map((name, i) => ({name, i, value:counts[i][index]}))
+      .sort((a,b) => b.value-a.value);
+    const x = i => 48+i*123;
+    const y = (firm,index) => measure === 'rank'
+      ? 45+79*order(index).findIndex(item=>item.i===firm)
+      : 233-counts[firm][index]*3;
+    function draw() {
+      const leaders=order(year);
+      const axis=measure==='rank' ? [[45,'第 1'],[124,'第 2'],[203,'第 3']] : [[53,'60'],[113,'40'],[173,'20']];
+      const grid=axis.map(([v,label])=>`<path d="M48 ${v}H540" stroke="#39433f" stroke-dasharray="2 6"/>${textAt(19,v,label,12)}`).join('');
+      const lines=firms.map((name,i)=>{
+        const path=years.map((_,j)=>[x(j),y(i,j)]);
+        const trace=path.map(([px,py],j)=>j?`C${px-62},${path[j-1][1]} ${px-62},${py} ${px},${py}`:`M${px},${py}`).join(' ');
+        const points=path.map(([px,py],j)=>`<circle cx="${px}" cy="${py}" r="${j===year?6:3}" fill="${inks[i]}" stroke="#18221e" stroke-width="2"><title>${name} · ${years[j]} · ${counts[i][j]} 族</title></circle>`).join('');
+        return `<path d="${trace}" fill="none" stroke="${inks[i]}" stroke-width="${i===leaders[0].i?4:2.5}"/>${points}`;
+      }).join('');
+      root.querySelector('svg').innerHTML=grid+`<rect x="${x(year)-17}" y="24" width="34" height="211" rx="14" fill="#d8f0df" opacity=".07"/>`+lines;
+      const margin = leaders[0].value-leaders[1].value;
+      const priorGap = year ? counts[leaders[1].i][year-1]-counts[leaders[0].i][year-1] : 0;
+      root.querySelector('.rank-intro h2').textContent = priorGap > 0
+        ? '从落后 '+priorGap+' 族，到领先 '+margin+' 族。'
+        : leaders[0].name+'以 '+leaders[0].value+' 族领跑。';
+      root.querySelector('.rank-result').textContent=leaders[0].name+'领先 '+(leaders[0].value-leaders[1].value)+' 族';
+      root.querySelector('.rank-note').textContent=year && order(year-1)[0].i!==leaders[0].i
+        ? years[year-1]+' 年的第一名是'+order(year-1)[0].name+'。'
+        : year ? leaders[0].name+'延续了上一年的领先位置。' : '从这一年开始追踪三家申请人。';
+      root.querySelector('ol').innerHTML=leaders.map(({name,i,value})=>`<li><i style="background:${inks[i]}"></i>${name}<strong>${value} <small>族</small></strong></li>`).join('');
+      root.querySelectorAll('[data-year]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.year===year)));
+      root.querySelectorAll('[data-measure]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.measure===measure)));
+    }
+    root.innerHTML=`<div class="rank-intro"><div class="rank-meta">竞争位次变迁图 · 示例数据</div><h2></h2><a href="#charts/bump">查看数据与实现 ↗</a></div>
+      <div class="rank-plot"><div class="rank-modes" role="group" aria-label="图表纵轴"><button data-measure="rank">看排名</button><button data-measure="count">看族数</button></div><svg viewBox="0 0 590 238" role="img" aria-label="三家申请人五年竞争变化"></svg>
+      <div class="rank-years" role="group" aria-label="选择分析年份">${years.map((yr,i)=>`<button style="left:${x(i)/590*100}%" data-year="${i}">${yr}</button>`).join('')}</div></div>
+      <div class="rank-detail" aria-live="polite"><h3 class="rank-result"></h3><p class="rank-note"></p><ol></ol></div>`;
+    root.onclick=e=>{
+      const b=e.target.closest('button');
+      if(!b)return;
+      if(b.hasAttribute('data-year'))year=+b.dataset.year;
+      if(b.dataset.measure)measure=b.dataset.measure;
+      draw();
+    };
+    draw();
+  }
+
   const specs = {
     upset: {label:'技术标签交集',filter:'包含标签',columns:['精确组合','专利族数'],groups:[['技术标签',topics]],draw:intersectionView},
     cohort: {label:'同龄专利族获引率',filter:'首次公开年',columns:['首次公开年','观察年数','累计获引率'],groups:[['公开队列',cohortYears]],draw:cohortView},
@@ -319,5 +367,5 @@ const { renderChartPreview, bindChartPreview } = (() => {
       if (mark) update(mark.dataset.pvChoice);
     };
   }
-  return { renderChartPreview, bindChartPreview };
+  return { renderChartPreview, bindChartPreview, mountRankStory };
 })();
