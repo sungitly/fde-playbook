@@ -25,6 +25,22 @@
 .work-recommendation h2 { margin: 0 0 10px; font-size: clamp(24px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .work-recommendation p { color: var(--muted); margin: 0; max-width: 58ch; }
 .work-recommendation .framework-verdict { font-size: 14px; margin-bottom: 9px; color: var(--green); font-weight: 650; }
+.scenario-decisions { display: flex; gap: 8px 24px; flex-wrap: wrap; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.scenario-decisions h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.decision-links { display: flex; flex-wrap: wrap; gap: 2px 18px; }
+.decision-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; }
+.decision-links .work-icon { width: 15px; height: 15px; color: var(--green); }
+.decision-links a:hover, .decision-links a[aria-current] { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+.architecture-verdict { margin: 0 0 16px; padding: 15px 18px; border-left: 3px solid var(--green); background: var(--green-light); }
+.architecture-choices article { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr); gap: 12px clamp(20px, 5vw, 72px); padding: clamp(20px, 3vw, 32px) 0; border-bottom: 1px solid var(--line); }
+.architecture-choices h2 { margin: 0; font-size: clamp(21px, 2.4vw, 32px); line-height: 1.2; }
+.architecture-choices header p { margin: 8px 0 0; color: var(--muted); }
+.architecture-choices dl { margin: 0; }
+.architecture-choices dt { color: var(--green); font-size: 13px; }
+.architecture-choices dd { margin: 3px 0 10px; }
+@media (max-width: 700px) {
+  .architecture-choices article { grid-template-columns: minmax(0, 1fr); }
+}
 .work-next { align-self: start; border-top: 1px solid var(--accent-edge); padding-top: 12px; }
 .work-next h3 { margin: 0 0 6px; font-size: 16px; }
 .work-comparison, .work-related { margin-top: 35px; }

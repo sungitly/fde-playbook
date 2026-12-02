@@ -15,8 +15,8 @@ const internalFrameworks = ['内网工作台方案对比', '/#frameworks/compare
 const agentFrameworks = ['Agent 工作台方案对比', '/#frameworks/compare?scenario=agent'];
 const uiExamples = ['查看界面样例', '/#ui'];
 const localSources = new Map([
-  ['../FDE-STARTERKIT-V0.1.md', internalFrameworks],
-  ['../FDE-INFRA-PLAN.md', internalFrameworks],
+  ['../FDE-STARTERKIT-V0.1.md', ['后端 API 选型', '/#frameworks/api?scenario=internal']],
+  ['../FDE-INFRA-PLAN.md', ['文件存储选型', '/#frameworks/storage?scenario=internal']],
   ['../research/framework-and-workbench-review.md', internalFrameworks],
   ['../research/admin-template-comparison.md', ['公网 SaaS 方案对比', '/#frameworks/compare?scenario=saas']],
   ['../research/agent-runtimes.md', agentFrameworks],

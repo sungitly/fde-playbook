@@ -1,5 +1,5 @@
 const sections = [
-  { key: 'frameworks', title: '框架选型', desc: '按项目场景比较起步方案、接入成本和 Demo。' },
+  { key: 'frameworks', title: '框架选型', desc: '按项目场景选起步框架，再比较 API、工作流、存储、权限与检索方案。' },
   { key: 'ui', title: 'UI 样例', desc: '看界面效果，打开原作。' },
   { key: 'motion', title: '交互动效', desc: '播放动效原作，查看触发方式和交互过程。' },
   { key: 'charts', title: '图表库', desc: '试一试跨领域引用、技术布局和任务流向的画法。' },
@@ -7,6 +7,7 @@ const sections = [
 ];
 
 const { frameworks: starterScenarios, ui: uiSamples, motion: motionSamples, charts: chartSamples } = playbookContent;
+const architectureDecisions = playbookContent.architecture || [];
 const visualReferences = playbookContent.references || [];
 const featuredCases = [...(globalThis.playbookPrivateCases || []), ...playbookContent.cases];
 

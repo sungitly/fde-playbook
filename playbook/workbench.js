@@ -21,7 +21,7 @@ function workLink(label, url, style = '') {
 }
 
 function workHeading(title, desc, back) {
-  return `<div class="work-heading">${back ? `<a class="work-back" href="#${back.key}">返回${back.title}</a>` : ''}
+  return `<div class="work-heading">${back ? `<a class="work-back" href="#${esc(back.key)}">返回${esc(back.title)}</a>` : ''}
     <h1>${esc(title)}</h1><p>${esc(desc)}</p></div>`;
 }
 
@@ -100,17 +100,58 @@ function frameworkLinks(choice, primary = false) {
     workLink(label, url, primary && index === 0 ? 'work-primary' : '')).join('')}</div>`;
 }
 
+const scenarioDecisions = {
+  internal: ['api', 'identity', 'storage'],
+  saas: ['api', 'storage', 'identity'],
+  agent: ['api', 'workflow', 'documents']
+};
+
+function decisionUrl(decision, scenario) {
+  return '#frameworks/' + encodeURIComponent(decision.key)
+    + (scenario ? '?scenario=' + encodeURIComponent(scenario.key) : '');
+}
+
+function decisionLinks(decisions, scenario, active) {
+  return `<nav class="decision-links" aria-label="架构选型">${decisions.map(decision =>
+    `<a href="${esc(decisionUrl(decision, scenario))}"${decision === active ? ' aria-current="page"' : ''}>${esc(decision.label)}${workIcon('arrow')}</a>`
+  ).join('')}</nav>`;
+}
+
+function architecturePage(decision, scenario) {
+  const back = scenario
+    ? { key: frameworkUrl(scenario).slice(1), title: scenario.label }
+    : { key: 'frameworks', title: '框架选型' };
+  app.innerHTML = `<div class="work-page architecture-page">
+    ${workHeading(decision.label, decision.description, back)}
+    <p class="architecture-verdict">${esc(decision.tradeoff)}</p>
+    <div class="architecture-choices">${decision.choices.map(choice => `<article>
+      <header><h2>${esc(choice.title)}</h2><p>${esc(choice.fit)}</p></header>
+      <div><dl><dt>选用理由</dt><dd>${esc(choice.why)}</dd><dt>接入工作</dt><dd>${esc(choice.work)}</dd></dl>
+      ${frameworkLinks(choice)}</div>
+    </article>`).join('')}</div>
+    <section class="work-related"><h2>架构选型</h2>${decisionLinks(architectureDecisions, scenario, decision)}</section>
+    ${workFooter()}</div>`;
+}
+
 function frameworksPage(id, params) {
   const section = sections.find(item => item.key === 'frameworks');
-  const scenario = starterScenarios.find(item => item.key === params.get('scenario')) || starterScenarios[0];
+  const requestedScenario = starterScenarios.find(item => item.key === params.get('scenario'));
+  const decision = architectureDecisions.find(item => item.key === id);
+  if (decision) return architecturePage(decision, requestedScenario);
+  const scenario = requestedScenario || starterScenarios[0];
   if (!scenario) {
     app.innerHTML = '<div class="work-page">' + workHeading(section.title, section.desc) + '</div>';
     return;
   }
   const [recommended, ...alternatives] = scenario.choices;
   const compare = id === 'compare';
+  const priorityKeys = scenarioDecisions[scenario.key] || [];
+  const related = [
+    ...priorityKeys.map(key => architectureDecisions.find(item => item.key === key)).filter(Boolean),
+    ...architectureDecisions.filter(item => !priorityKeys.includes(item.key))
+  ];
   app.innerHTML = `<div class="work-page framework-page">
-    ${workHeading(section.title, '先选项目形态，再看可复用的部分和需要自己做的工作。')}
+    ${workHeading(section.title, section.desc)}
     <nav class="work-filters" aria-label="项目场景">
       ${starterScenarios.map(item => `<a href="${esc(frameworkUrl(item, compare))}"${scenario === item ? ' aria-current="true"' : ''}>${esc(item.label)}</a>`).join('')}
     </nav>
@@ -119,6 +160,7 @@ function frameworksPage(id, params) {
         <p>${esc(recommended.fit)}</p><p>${esc(recommended.why)}</p>${frameworkLinks(recommended, true)}</div>
       <div class="work-next"><h3>项目里还要做</h3><p>${esc(recommended.work)}</p></div>
     </section>
+    ${related.length ? `<section class="scenario-decisions"><h2>这个项目还要选</h2>${decisionLinks(related, scenario)}</section>` : ''}
     <section class="work-comparison">
       <div class="work-section-head"><h2>同场景方案</h2>${workLink(compare ? '收起对比' : '展开对比', frameworkUrl(scenario, !compare))}</div>
       <p class="framework-tradeoff">${esc(scenario.tradeoff)}</p>
@@ -541,6 +583,12 @@ function searchSuggestions(query) {
   starterScenarios.forEach(scenario => {
     add(scenario.choices, '框架方案', item => frameworkUrl(scenario, item !== scenario.choices[0]),
       item => item === scenario.choices[0] ? [scenario.label, item.title] : [item.title]);
+  });
+  architectureDecisions.forEach(decision => {
+    const titles = decision.choices.map(choice => choice.title).join('、');
+    const text = [decision.label, decision.description, decision.tradeoff, titles,
+      ...decision.choices.map(choice => [choice.fit, choice.why, choice.work].join(' '))].join(' ');
+    if (includes(text)) matches.push({title: decision.label, url: decisionUrl(decision), label: '框架方案', detail: titles});
   });
   add(uiSamples, 'UI 样例', item => '#ui/' + item.key, item => [item.name, item.author, item.note]);
   add(motionSamples, '交互动效', item => '#motion/' + item.key,

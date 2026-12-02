@@ -1,0 +1,214 @@
+[
+  {
+    "key": "api",
+    "label": "后端 API",
+    "description": "业务接口用 Python，性能敏感服务用 Rust。",
+    "tradeoff": "先确认客户已有接口能覆盖哪些操作。新增业务 API 优先用 FastAPI；有明确延迟、吞吐或内存目标的独立服务优先用 axum。",
+    "choices": [
+      {
+        "title": "Python · FastAPI",
+        "fit": "常规业务 API、文档分析或 Deep Agents 工作台",
+        "why": "可以直接调用已有 Python 业务代码，用类型标注校验请求并生成 OpenAPI 文档，前后端能对照同一份接口契约联调。",
+        "work": "接入项目权限与数据库，定义错误响应和分页。生成报告等长任务返回任务 ID，由工作进程执行。",
+        "links": [
+          [
+            "GitHub",
+            "https://github.com/fastapi/fastapi"
+          ],
+          [
+            "第一个可运行接口",
+            "https://fastapi.tiangolo.com/tutorial/first-steps/"
+          ]
+        ]
+      },
+      {
+        "title": "Rust · axum",
+        "fit": "高吞吐数据接入，或有明确 P95 延迟、内存预算的服务",
+        "why": "在 Tokio 上处理异步请求，并通过 Tower 中间件复用超时、并发限制等策略。适合独立交付性能敏感接口。",
+        "work": "拿代表性输入测吞吐、尾延迟和峰值内存，定位瓶颈。若瓶颈在后台解析，只拆出 Rust worker 即可。",
+        "links": [
+          [
+            "GitHub",
+            "https://github.com/tokio-rs/axum"
+          ],
+          [
+            "PostgreSQL 示例",
+            "https://github.com/tokio-rs/axum/tree/main/examples/sqlx-postgres"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "key": "workflow",
+    "label": "持久工作流",
+    "description": "跨步骤、跨天等待，服务重启后接着执行。",
+    "tradeoff": "当报告需要等专家次日审核，再生成并交付时，选 Temporal。API 创建流程并返回 ID，Agent 可以作为某一步参与分析。",
+    "choices": [
+      {
+        "title": "Temporal + Python SDK",
+        "fit": "流程会等待人工确认、协调多个服务，或需要从已记录的状态恢复",
+        "why": "Workflow 记录业务步骤，用 Signal 接收审批结果。worker 重启后可以根据历史恢复进度，并按配置重试失败的 Activity。",
+        "work": "选定 Temporal Cloud 或自托管服务，部署 Python worker。把模型调用、文件写入和报告交付放入 Activity，给可重试的外部写入设置幂等键。",
+        "links": [
+          [
+            "Python SDK 指南",
+            "https://docs.temporal.io/develop/python"
+          ],
+          [
+            "可运行的 Workflow 示例",
+            "https://github.com/temporalio/samples-python/tree/main/hello"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "key": "storage",
+    "label": "文件存储",
+    "description": "统一用 S3 兼容接口保存原件、解析产物和报告。",
+    "tradeoff": "公网 Cloudflare 项目用 R2；内网优先接客户现有对象存储；离线环境需要自建时评估 SeaweedFS。文件归属、版本、对象键和访问权限写入 PostgreSQL。",
+    "choices": [
+      {
+        "title": "Cloudflare R2",
+        "fit": "部署在 Cloudflare 的公网项目",
+        "why": "静态站点可放在 Pages，截图、视频和报告独立进 R2。团队的公网 Playbook 已采用这种方式。",
+        "work": "区分公开素材与私有文件。客户文档使用私有桶，下载前由业务 API 校验权限并签发短时链接。",
+        "links": [
+          [
+            "Python 接入示例",
+            "https://developers.cloudflare.com/r2/examples/aws/boto3/"
+          ]
+        ]
+      },
+      {
+        "title": "客户现有 S3 兼容存储",
+        "fit": "客户内网已提供对象存储、凭据和维护团队",
+        "why": "复用客户的网络、容量规划和备份机制，应用按项目配置端点与桶名。",
+        "work": "用实际文件验证分片上传、短时签名下载和内网地址可达性，确认备份与恢复责任。",
+        "links": [
+          [
+            "签名下载示例",
+            "https://boto3.amazonaws.com/v1/documentation/api/latest/guide/s3-presigned-urls.html"
+          ]
+        ]
+      },
+      {
+        "title": "SeaweedFS · 自托管候选",
+        "fit": "离线或内网环境需要自建 S3 兼容服务",
+        "why": "能在客户环境提供 S3 接口，沿用项目已有的上传与下载实现。",
+        "work": "先用客户环境的磁盘和典型文件验证上传、备份及恢复，再确定部署拓扑、容量和运维负责人。",
+        "links": [
+          [
+            "GitHub 与快速开始",
+            "https://github.com/seaweedfs/seaweedfs"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "key": "identity",
+    "label": "身份与权限",
+    "description": "接入登录身份，再由项目角色与文档访问范围决定可见数据。",
+    "tradeoff": "企业项目优先对接客户 OIDC；自托管账号或需要 LDAP、AD、SAML 桥接时选 Keycloak；公网 SaaS 可选 Clerk。检索片段、Agent 工具调用和导出下载都要执行相同的数据权限。",
+    "choices": [
+      {
+        "title": "客户 OIDC 单点登录",
+        "fit": "客户已有支持 OpenID Connect 的身份服务",
+        "why": "沿用员工账号，将身份提供方与用户标识一起映射到应用内的组织、项目和角色。",
+        "work": "核对令牌签发方、受众和有效期。给同项目但文档权限不同的两个账号测试搜索与下载，共享库可增加 PostgreSQL 行级安全策略。",
+        "links": [
+          [
+            "OpenID Connect 规范",
+            "https://openid.net/specs/openid-connect-core-1_0.html"
+          ],
+          [
+            "PostgreSQL 行级安全",
+            "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+          ]
+        ]
+      },
+      {
+        "title": "Keycloak",
+        "fit": "需要自托管账号，或对接企业 LDAP、AD、SAML",
+        "why": "Keycloak 对接上游账号目录或身份提供方，业务应用可沿用 OIDC 登录方式。",
+        "work": "验证账号和组映射、退出登录与停用账号后的访问行为，并为身份服务安排备份和升级。",
+        "links": [
+          [
+            "身份代理与用户联合",
+            "https://www.keycloak.org/docs/latest/server_admin/"
+          ]
+        ]
+      },
+      {
+        "title": "Clerk",
+        "fit": "公网 SaaS 接受托管身份，需要团队组织和邀请流程",
+        "why": "组织、成员和邀请能力适合多团队产品，也与现有公网 SaaS 起步模板衔接。",
+        "work": "将组织映射到业务租户。用成员加入、跨组织切换和移除成员验证 API、文档、导出权限。",
+        "links": [
+          [
+            "组织与成员指南",
+            "https://clerk.com/docs/guides/organizations/overview"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "key": "documents",
+    "label": "文档解析与检索",
+    "description": "从客户原件中提取结构，让答案能定位到有权阅读的原文。",
+    "tradeoff": "默认用 Docling 解析、PostgreSQL + pgvector 检索。扫描件识别质量不足时评估 PaddleOCR；关键词相关性或聚合需求超过现有方案时评估 OpenSearch。",
+    "choices": [
+      {
+        "title": "解析 · Docling",
+        "fit": "PDF、Word 或技术报告需要保留标题、正文与表格",
+        "why": "可提取结构化内容。保留 PDF 的页码及可用的位置坐标，搜索命中的片段便能关联到具体版本的原文。",
+        "work": "用真实扫描页、双栏专利和跨页表格验收顺序与结构。把片段关联到文件版本，对无固定页码的文档保留段落或章节定位。",
+        "links": [
+          [
+            "GitHub 与示例",
+            "https://github.com/docling-project/docling"
+          ]
+        ]
+      },
+      {
+        "title": "检索 · PostgreSQL + pgvector",
+        "fit": "第一版需要同时支持编号、技术术语与自然语言查询",
+        "why": "公开号走规范化字段的精确匹配，术语走关键词索引，概念问题再引入向量检索。索引可沿用已有 PostgreSQL。",
+        "work": "用中文术语验证分词与召回，把租户和文档权限纳入检索条件。验收同义表述能找到相关段落，引用能回到原页。",
+        "links": [
+          [
+            "pgvector 查询与过滤示例",
+            "https://github.com/pgvector/pgvector"
+          ]
+        ]
+      },
+      {
+        "title": "OCR 备选 · PaddleOCR",
+        "fit": "中文扫描件、低清图片或密集表格识别效果影响检索",
+        "why": "可单独评估文字识别和版面解析，针对特定批次文档改善输入质量。",
+        "work": "在同批客户样本上比较漏字、阅读顺序和表格错列，记录 CPU 或 GPU 的耗时与内存需求。",
+        "links": [
+          [
+            "GitHub 与快速开始",
+            "https://github.com/PaddlePaddle/PaddleOCR"
+          ]
+        ]
+      },
+      {
+        "title": "检索升级 · OpenSearch",
+        "fit": "多字段相关性、同义词、复杂聚合或搜索规模成为核心需求",
+        "why": "支持混合检索，可结合词法和语义结果，为专业检索界面提供独立索引。",
+        "work": "先用实际查询集比较召回、排序与延迟，再决定是否迁移。同步文档版本、访问范围与删除事件，验证索引重建。",
+        "links": [
+          [
+            "官方混合检索示例",
+            "https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/index/"
+          ]
+        ]
+      }
+    ]
+  }
+]

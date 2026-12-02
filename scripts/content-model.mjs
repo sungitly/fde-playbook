@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 export const root = fileURLToPath(new URL('..', import.meta.url)).replace(/\/$/, '');
-export const modules = ['frameworks', 'ui', 'motion', 'charts', 'cases', 'references', 'routes'];
+export const modules = ['frameworks', 'architecture', 'ui', 'motion', 'charts', 'cases', 'references', 'routes'];
 const text = { type: 'string', minLength: 1 };
 const url = { ...text, pattern: '^https://' };
 const key = { ...text, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' };
@@ -19,9 +19,11 @@ const license = object({name:text, file:asset});
 const screen = object({src:asset, caption:text, source:url, capturedAt:{...text, pattern:'^[0-9]{4}-[0-9]{2}-[0-9]{2}$'}});
 const source = object({label:text, url});
 const choice = object({title:text, fit:text, why:text, work:text, links:list(link,1)});
+const decision = {key, label:text, description:text, tradeoff:text, choices:list(choice,1)};
 
 export const records = {
-  frameworks: object({ key, label:text, icon:{enum:['frameworks','ui','cases','route','charts','motion']}, description:text, tradeoff:text, choices:list(choice,1) }),
+  frameworks: object({...decision, icon:{enum:['frameworks','ui','cases','route','charts','motion']}}),
+  architecture: object(decision),
   ui: object({key, name:text, author:text, image:asset, note:text, url, license}, ['key','name','author','image','note','url']),
   motion: object({key, name:text, note:text, aliases, url, sourceLabel:text, preview:media, credit:text, license}, ['key','name','note','aliases','url','sourceLabel','preview','credit']),
   charts: object({key, name:text, layer:{enum:['macro','relation','deep']}, group:key, goal:text, fit:text, data:text, aliases, source, codeUrl:url,
