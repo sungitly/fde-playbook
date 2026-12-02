@@ -147,13 +147,29 @@
     "key": "documents",
     "label": "文档解析与检索",
     "description": "从客户原件中提取结构，让答案能定位到有权阅读的原文。",
-    "tradeoff": "默认用 Docling 解析、PostgreSQL + pgvector 检索。扫描件识别质量不足时评估 PaddleOCR；关键词相关性或聚合需求超过现有方案时评估 OpenSearch。",
+    "tradeoff": "扫描版 PDF 首选 MinerU，带文字层的 PDF 和 Word 文档优先用 Docling。解析后用 PostgreSQL + pgvector 检索，有复杂排序或聚合需求时评估 OpenSearch。",
     "choices": [
       {
-        "title": "解析 · Docling",
-        "fit": "PDF、Word 或技术报告需要保留标题、正文与表格",
+        "title": "扫描版 PDF 识别 · MinerU",
+        "fit": "整份专利、论文或技术报告是扫描件，需要识别中文正文，并保留双栏顺序、表格和公式。",
+        "why": "MinerU 能对扫描页做 OCR，并把整份文档导出成 Markdown 或 JSON。带来源位置的段落、公式和表格可以定位回原页，方便核对权利要求或实验数值。",
+        "work": "用项目里的双栏专利和低清扫描页试跑，抽查公开号是否错字、正文是否串栏、表格数值是否错列。入库时保留文件版本、页码和原文位置。",
+        "links": [
+          [
+            "GitHub",
+            "https://github.com/opendatalab/MinerU"
+          ],
+          [
+            "解析与原文对照示例",
+            "https://opendatalab.github.io/MinerU/zh/usage/webui/"
+          ]
+        ]
+      },
+      {
+        "title": "文字版 PDF 与 Word 解析 · Docling",
+        "fit": "PDF 带有可选中的正文，或原件是 Word 文档，需要提取标题、段落与表格。",
         "why": "可提取结构化内容。保留 PDF 的页码及可用的位置坐标，搜索命中的片段便能关联到具体版本的原文。",
-        "work": "用真实扫描页、双栏专利和跨页表格验收顺序与结构。把片段关联到文件版本，对无固定页码的文档保留段落或章节定位。",
+        "work": "用实际文档验收段落顺序与跨页表格。把片段关联到文件版本，对无固定页码的文档保留段落或章节定位。",
         "links": [
           [
             "GitHub 与示例",
@@ -170,18 +186,6 @@
           [
             "pgvector 查询与过滤示例",
             "https://github.com/pgvector/pgvector"
-          ]
-        ]
-      },
-      {
-        "title": "OCR 备选 · PaddleOCR",
-        "fit": "中文扫描件、低清图片或密集表格识别效果影响检索",
-        "why": "可单独评估文字识别和版面解析，针对特定批次文档改善输入质量。",
-        "work": "在同批客户样本上比较漏字、阅读顺序和表格错列，记录 CPU 或 GPU 的耗时与内存需求。",
-        "links": [
-          [
-            "GitHub 与快速开始",
-            "https://github.com/PaddlePaddle/PaddleOCR"
           ]
         ]
       },
