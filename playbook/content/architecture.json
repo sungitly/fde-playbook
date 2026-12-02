@@ -67,20 +67,8 @@
     "key": "storage",
     "label": "文件存储",
     "description": "统一用 S3 兼容接口保存原件、解析产物和报告。",
-    "tradeoff": "公网 Cloudflare 项目用 R2；内网优先接客户现有对象存储；离线环境需要自建时评估 SeaweedFS。文件归属、版本、对象键和访问权限写入 PostgreSQL。",
+    "tradeoff": "优先复用客户现有的 S3 兼容对象存储。离线交付且需要自建时评估 SeaweedFS。文件归属、版本、对象键和访问权限写入 PostgreSQL，下载前由业务 API 校验权限。",
     "choices": [
-      {
-        "title": "Cloudflare R2",
-        "fit": "部署在 Cloudflare 的公网项目",
-        "why": "静态站点可放在 Pages，截图、视频和报告独立进 R2。团队的公网 Playbook 已采用这种方式。",
-        "work": "区分公开素材与私有文件。客户文档使用私有桶，下载前由业务 API 校验权限并签发短时链接。",
-        "links": [
-          [
-            "Python 接入示例",
-            "https://developers.cloudflare.com/r2/examples/aws/boto3/"
-          ]
-        ]
-      },
       {
         "title": "客户现有 S3 兼容存储",
         "fit": "客户内网已提供对象存储、凭据和维护团队",
